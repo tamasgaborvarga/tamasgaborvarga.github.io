@@ -25,6 +25,17 @@
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="https://tamasgaborvarga.github.io/og-image.png" />
+<link rel="canonical" href="https://tamasgaborvarga.github.io/" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"Person","@id":"https://tamasgaborvarga.github.io/#me","name":"Tamás Gábor Varga","jobTitle":"Business & Process Analyst","url":"https://tamasgaborvarga.github.io/","sameAs":["https://www.linkedin.com/in/vargatamasgabor/"],"address":{"@type":"PostalAddress","addressLocality":"Budapest","addressCountry":"HU"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Óbuda University"},"knowsAbout":["Business process analysis","Requirements gathering","Process mapping","Root cause analysis","Lean","KPI reporting","Excel"]},
+ {"@type":"CreativeWork","name":"Website Concepts","url":"https://tamasgaborvarga.github.io/work.html","creator":{"@id":"https://tamasgaborvarga.github.io/#me"}},
+ {"@type":"CreativeWork","name":"Physio & More","url":"https://physioandmore.hu/","creator":{"@id":"https://tamasgaborvarga.github.io/#me"}},
+ {"@type":"CreativeWork","name":"Job Search Analytics","creator":{"@id":"https://tamasgaborvarga.github.io/#me"}},
+ {"@type":"CreativeWork","name":"World Cup Tipping Game","url":"https://zollner-2026-vb.vtamasgabor.workers.dev/","creator":{"@id":"https://tamasgaborvarga.github.io/#me"}},
+ {"@type":"CreativeWork","name":"Holdudvar Vendégház Analytics","url":"https://tamasgaborvarga.github.io/holdudvar.html","creator":{"@id":"https://tamasgaborvarga.github.io/#me"}}
+]}
+</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='7'%20fill='%2316181d'/%3E%3Ctext%20x='16'%20y='22'%20font-family='Arial,sans-serif'%20font-size='13'%20font-weight='700'%20fill='white'%20text-anchor='middle'%3ETGV%3C/text%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -89,7 +100,7 @@
   .brand { font-family: var(--display); font-weight: 700; font-size: 18px; letter-spacing: -0.02em; }
   .nav-r { display: flex; align-items: center; gap: 28px; }
   .nav-r a { font-size: 14px; font-weight: 500; color: var(--muted); transition: color .2s; }
-  .nav-r a:hover { color: var(--ink); }
+  .nav-r a:hover, .nav-r a[aria-current="true"] { color: var(--ink); }
   .theme-toggle {
     display: inline-flex; align-items: center; justify-content: center;
     width: 34px; height: 34px; border: 0; background: none; color: var(--muted); cursor: pointer;
@@ -216,7 +227,14 @@
   @media (max-width: 860px) { .about-grid { grid-template-columns: 1fr; } }
   .story p { font-size: clamp(18px, 1.7vw, 21px); line-height: 1.6; color: var(--ink-2); }
   .story p + p { margin-top: 20px; }
-  .skills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 34px; }
+  .sk { margin-top: clamp(40px, 5vw, 64px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px clamp(24px, 3vw, 48px); border-top: 1px solid var(--ink); padding-top: 20px; }
+  .sk .tools, .sk .sk-l { grid-column: 1 / -1; }
+  .sk .sk-l { margin: 0 0 -12px; }
+  @media (max-width: 860px) { .sk { grid-template-columns: 1fr; gap: 22px; } }
+  .sk-g h3 { font-family: var(--body); font-size: 13px; font-weight: 600; color: var(--ink); letter-spacing: 0; margin-bottom: 10px; }
+  .skills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tools { font-size: 14px; color: var(--muted); padding-top: 16px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+  .tools .label { margin: 0; }
   .skills span { font-size: 14px; font-weight: 500; border: 1px solid var(--line-2); border-radius: 999px; padding: 8px 15px; }
   .tl { border-top: 1px solid var(--ink); }
   .tl .label { display: block; padding: 14px 0 4px; }
@@ -363,7 +381,7 @@
     <div class="pair">
       <article class="proj rv" id="p-worldcup">
         <a class="shot" href="https://zollner-2026-vb.vtamasgabor.workers.dev" target="_blank" rel="noopener" aria-label="Open the World Cup tipping game dashboard">
-          <img src="v2/worldcup.webp" width="1440" height="900" alt="World Cup tipping game dashboard: points race chart and leaderboard, player names blurred" loading="lazy" />
+          <img src="v2/worldcup.webp" width="1440" height="900" alt="World Cup tipping game dashboard: points race of all players over 104 matches, the leader highlighted" loading="lazy" />
         </a>
         <div>
           <div class="p-head"><span class="n">04</span><span class="label">Statistical modelling · Visualisation</span></div>
@@ -406,17 +424,21 @@
       <div class="story rv">
         <p>Four years as a process engineer taught me to map a process, measure it, then change it.</p>
         <p>Since 2020 I have also run our family guesthouse&rsquo;s bookings, data, finances and back office, and built its booking CRM. Now I&rsquo;m looking for a role where I can put this experience to work in business and process analysis.</p>
-        <div class="skills">
-          <span>Business process analysis &amp; mapping</span><span>Requirements gathering &amp; documentation</span><span>Excel (automation, reporting)</span><span>SAP user (MM, PP)</span><span>Lean · Six Sigma (Green Belt training)</span><span>Root cause analysis (8D, FMEA)</span><span>AI tools: Claude Code, Copilot Studio</span>
-        </div>
       </div>
       <div class="tl rv">
         <span class="label">Experience</span>
-        <div class="tl-row"><div class="when">2020–now</div><div><div class="role">Operations Manager</div><div class="org">Family-run guesthouse</div></div></div>
+        <div class="tl-row"><div class="when">2020–now</div><div><div class="role">Operations &amp; Business Management</div><div class="org">Family-run guesthouse</div></div></div>
         <div class="tl-row"><div class="when">2025–2026</div><div><div class="role">Process Engineer</div><div class="org">Zollner Elektronik</div></div></div>
         <div class="tl-row"><div class="when">2021–2024</div><div><div class="role">Process Engineer</div><div class="org">Samsung SDI Hungary</div></div></div>
         <div class="tl-row"><div class="when">2017–2021</div><div><div class="role">BSc in Engineering Management</div><div class="org">Óbuda University</div></div></div>
       </div>
+    </div>
+    <div class="sk rv">
+      <p class="label sk-l">Skills</p>
+      <div class="sk-g"><h3>Business analysis</h3><div class="skills"><span>Process mapping</span><span>Requirements gathering</span><span>Documentation</span></div></div>
+      <div class="sk-g"><h3>Data &amp; reporting</h3><div class="skills"><span>Excel (automation, reporting)</span><span>Data analysis</span><span>KPI reporting</span><span>Dashboards</span></div></div>
+      <div class="sk-g"><h3>Process improvement</h3><div class="skills"><span>Root cause analysis</span><span>8D</span><span>FMEA</span><span>Lean</span><span>Six Sigma (Green Belt training)</span><span>Continuous improvement</span></div></div>
+      <p class="tools"><span class="label">Tools</span>SAP user (MM, PP) · Claude Code · Copilot Studio</p>
     </div>
   </div>
 </section>
@@ -460,6 +482,19 @@
       entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
     document.querySelectorAll('.rv').forEach(function (el) { io.observe(el); });
+  })();
+
+  (function () {
+    // Aktív menüpont: az a szekció, amelyik a képernyő felső harmadában van
+    var links = Array.prototype.slice.call(document.querySelectorAll('.nav-r a[href^="#"]'));
+    var secs = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+    function spy() {
+      var y = window.scrollY + window.innerHeight * 0.33, cur = -1;
+      secs.forEach(function (s, i) { if (s && s.offsetTop <= y) cur = i; });
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) cur = secs.length - 1;
+      links.forEach(function (a, i) { if (i === cur) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    }
+    window.addEventListener('scroll', spy, { passive: true }); window.addEventListener('resize', spy); spy();
   })();
 </script>
 </body>
