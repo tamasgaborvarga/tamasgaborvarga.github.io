@@ -40,14 +40,14 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Inter+Tight:wght@600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700&display=swap" rel="stylesheet" />
 <style>
   /* ==========================================================================
      VERSION B
      Type    Inter Tight 600 for headings, Inter 400/500 for everything else.
              Scale: 13 · 14 · 16 · 18 · 24 · 32 · 56 · 80  (fluid where marked)
      Space   8-point: 8 · 16 · 24 · 32 · 48 · 64 · 96 · 128
-     Radius  6px for images and buttons, 999px for tags. Nothing else is rounded.
+     Radius  6px for images, 999px for buttons and tags (as on the case-study page).
      Colour  ivory · warm grey (About band) · charcoal · terracotta for state only
              (active nav, hover, focus). No uppercase labels, no decorative marks.
      ========================================================================== */
@@ -115,7 +115,7 @@
   .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); }
   .nowrap { white-space: nowrap; }
   .small { font-size: var(--fs-14); color: var(--muted); line-height: 1.5; }
-  .skip { position: absolute; left: 12px; top: -60px; z-index: 100; background: var(--ink); color: var(--bg); padding: 10px 14px; font-size: var(--fs-14); border-radius: var(--r); }
+  .skip { position: absolute; left: 12px; top: -60px; z-index: 100; background: var(--ink); color: var(--bg); padding: 10px 14px; font-size: var(--fs-14); border-radius: 999px; }
   .skip:focus { top: 12px; }
 
   /* text link: one style everywhere */
@@ -155,7 +155,7 @@
   .hero .lead { margin-top: var(--s3); max-width: 50ch; }
   .lead { font-size: var(--fs-18); line-height: 1.6; color: var(--ink-2); }
   .btns { display: flex; flex-wrap: wrap; gap: var(--s1); margin-top: var(--s4); }
-  .btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--s1); min-height: 48px; padding: 0 22px; font-size: 15px; font-weight: 500; border: 1px solid var(--line-2); border-radius: var(--r); transition: background .2s, color .2s, border-color .2s; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--s1); min-height: 48px; padding: 0 22px; font-size: 15px; font-weight: 600; border: 1px solid var(--line-2); border-radius: 999px; transition: background .2s, color .2s, border-color .2s; }
   .btn:hover { border-color: var(--ink); }
   .btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
   .btn.primary:hover { background: var(--ink-2); border-color: var(--ink-2); }
