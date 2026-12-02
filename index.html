@@ -106,7 +106,7 @@
   @media (max-width: 560px) { .nav-r { gap: 18px; } .nav-r a.hide-s { display: none; } }
 
   /* HERO */
-  .hero { padding: clamp(72px, 12vw, 150px) 0 clamp(64px, 9vw, 110px); border-bottom: 1px solid var(--line); }
+  .hero { padding: clamp(56px, 9vw, 120px) 0 clamp(56px, 7vw, 96px); border-bottom: 1px solid var(--line); }
   .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 64px; align-items: end; }
   @media (max-width: 960px) { .hero-grid { grid-template-columns: 1fr; gap: 56px; } }
   .status { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; color: var(--muted); }
@@ -142,15 +142,15 @@
   .hero-index a:hover { padding-left: 6px; }
 
   /* SECTIONS */
-  section { padding: clamp(80px, 10vw, 130px) 0; border-bottom: 1px solid var(--line); scroll-margin-top: 64px; }
-  .sec-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: end; margin-bottom: clamp(48px, 6vw, 80px); }
+  section { padding: clamp(64px, 8vw, 104px) 0; border-bottom: 1px solid var(--line); scroll-margin-top: 64px; }
+  .sec-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: end; margin-bottom: clamp(36px, 4.5vw, 56px); }
   @media (max-width: 860px) { .sec-head { grid-template-columns: 1fr; gap: 18px; } }
   .sec-head h2 { font-size: clamp(36px, 5.4vw, 68px); margin-top: 14px; }
   .sec-head p { color: var(--ink-2); font-size: 17px; max-width: 46ch; }
   .sec-head.solo { grid-template-columns: 1fr; }
   .sec-head.solo h2 { max-width: 18ch; text-wrap: balance; }
 
-  .group { display: flex; align-items: baseline; gap: 16px; padding: 16px 0; border-top: 1px solid var(--ink); margin: 0 0 40px; }
+  .group { display: flex; align-items: baseline; gap: 16px; padding: 16px 0; border-top: 1px solid var(--ink); margin: 0 0 32px; }
   .group h3 { font-size: 22px; letter-spacing: -0.02em; }
   .group .n { font-family: var(--display); font-weight: 600; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
   .group p { margin-left: auto; color: var(--muted); font-size: 14px; text-align: right; }
@@ -159,7 +159,7 @@
   .group-gap { height: clamp(16px, 3vw, 40px); }
 
   /* PROJECT — feature row */
-  .proj { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 4vw, 56px); align-items: start; margin-bottom: clamp(64px, 8vw, 104px); }
+  .proj { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 4vw, 56px); align-items: center; margin-bottom: clamp(48px, 6vw, 80px); }
   .proj.flip { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
   .proj.flip .shot { order: 2; }
   @media (max-width: 860px) { .proj, .proj.flip { grid-template-columns: 1fr; } .proj.flip .shot { order: 0; } }
@@ -295,11 +295,10 @@
       <div>
         <div class="p-head"><span class="n">01</span><span class="label">Web design · UX · Content</span></div>
         <h4>Website Concepts</h4>
-        <p class="lede">New website concepts for three Hungarian businesses — an architecture studio, a metal recycler and a concrete supplier.</p>
+        <p class="lede">New websites for three Hungarian businesses: an architecture studio, a metal recycler and a concrete supplier.</p>
         <dl class="facts">
-          <div><dt>Goal</dt><dd>Show each business what its website could be, built from its own content, photos and prices.</dd></div>
-          <div><dt>Built</dt><dd>Three full redesigns: content migrated from the old sites, a new logo for ALCUFER, a live logo intro for Józsa.</dd></div>
-          <div><dt>Live</dt><dd>All three concepts are online; the case studies show the starting point next to the result.</dd></div>
+          <div><dt>Goal</dt><dd>Show each business what its site could be, built from its own content.</dd></div>
+          <div><dt>Built</dt><dd>Three redesigns, a new ALCUFER logo and a live logo intro for Józsa.</dd></div>
         </dl>
         <div class="tags"><span>Redesign</span><span>Brand identity</span><span>Content migration</span><span>Technical SEO</span></div>
         <a class="go" href="work.html">Read the case studies <span class="arr">→</span></a>
@@ -313,11 +312,10 @@
       <div>
         <div class="p-head"><span class="n">02</span><span class="label">Web development · Responsive UI</span></div>
         <h4>Physio &amp; More</h4>
-        <p class="lede">Custom-designed website for a physiotherapy practice in Tiszafüred.</p>
+        <p class="lede">Website for a physiotherapy practice in Tiszafüred.</p>
         <dl class="facts">
-          <div><dt>Goal</dt><dd>A calm, trustworthy first impression that leads visitors to book an appointment.</dd></div>
-          <div><dt>Built</dt><dd>A responsive single page: about, services, gallery, price list and contact, with booking calls to action.</dd></div>
-          <div><dt>Live</dt><dd>Running on the practice&rsquo;s own domain.</dd></div>
+          <div><dt>Goal</dt><dd>A calm first impression that leads visitors to book.</dd></div>
+          <div><dt>Built</dt><dd>Responsive single page: services, gallery, prices and contact.</dd></div>
         </dl>
         <div class="tags"><span>Static HTML</span><span>Tailwind CSS</span><span>Vanilla JS</span></div>
         <a class="go" href="https://physioandmore.hu/" target="_blank" rel="noopener">physioandmore.hu <span class="arr">↗</span></a>
@@ -334,11 +332,10 @@
       <div>
         <div class="p-head"><span class="n">03</span><span class="label">Data analytics · Dashboard · Product thinking</span></div>
         <h4>Job Search Analytics</h4>
-        <p class="lede">My own job search, tracked the way I&rsquo;d tackle any business process.</p>
+        <p class="lede">My own job search, tracked like any business process, from an anonymised log.</p>
         <dl class="facts">
-          <div><dt>Goal</dt><dd>Measure what actually happens to applications instead of going on gut feeling.</dd></div>
-          <div><dt>Built</dt><dd>A single-file dashboard: KPI row, a hand-drawn SVG Sankey of the application flow, response and rejection timing, breakdowns by location and role.</dd></div>
-          <div><dt>Live</dt><dd>Built on my own application log, anonymised: city and role only, never company names.</dd></div>
+          <div><dt>Goal</dt><dd>Measure what happens to applications instead of guessing.</dd></div>
+          <div><dt>Built</dt><dd>KPI row, a hand-drawn SVG Sankey, response and rejection timing.</dd></div>
         </dl>
         <div class="tags"><span>Vanilla JS</span><span>Chart.js</span><span>SVG</span><span>Cloudflare Workers</span></div>
         <a class="go" href="https://job-search-analytics.vtamasgabor.workers.dev/" target="_blank" rel="noopener">Open the dashboard <span class="arr">↗</span></a>
@@ -354,9 +351,8 @@
           <div class="p-head"><span class="n">04</span><span class="label">Statistical modelling · Visualisation</span></div>
           <h4>World Cup Tipping Game</h4>
           <dl class="facts">
-            <div><dt>Goal</dt><dd>Make an office World Cup 2026 tipping game easier — and more fun — to follow.</dd></div>
-            <div><dt>Built</dt><dd>Live leaderboard, an animated points race, head-to-head comparison and Monte Carlo–simulated odds.</dd></div>
-            <div><dt>Live</dt><dd>63 players across 104 matches.</dd></div>
+            <div><dt>Goal</dt><dd>Make an office World Cup tipping game easier to follow.</dd></div>
+            <div><dt>Built</dt><dd>Live leaderboard, animated points race and Monte Carlo odds for 63 players.</dd></div>
           </dl>
           <a class="go" href="https://zollner-2026-vb.vtamasgabor.workers.dev" target="_blank" rel="noopener">Open the dashboard <span class="arr">↗</span></a>
         </div>
@@ -370,9 +366,8 @@
           <div class="p-head"><span class="n">05</span><span class="label">Hospitality · Business intelligence</span></div>
           <h4>Holdudvar Vendégház Analytics</h4>
           <dl class="facts">
-            <div><dt>Goal</dt><dd>Understand demand at our family guesthouse in Tiszafüred.</dd></div>
-            <div><dt>Built</dt><dd>Booking analytics on six seasons of self-collected data: seasonality, sales channels and guest profile, in English and Hungarian.</dd></div>
-            <div><dt>Live</dt><dd>Interactive season filters, 2021–2026.</dd></div>
+            <div><dt>Goal</dt><dd>Understand demand at our family guesthouse.</dd></div>
+            <div><dt>Built</dt><dd>Six seasons of booking data: seasonality, channels and guest profile.</dd></div>
           </dl>
           <a class="go" href="holdudvar.html">Open the dashboard <span class="arr">→</span></a>
         </div>
@@ -391,9 +386,8 @@
     </div>
     <div class="about-grid">
       <div class="story rv">
-        <p>I started in manufacturing. Over four years as a process engineer taught me to approach problems systematically: map the process, measure it, then change it.</p>
-        <p>Since 2020 I have also run the operations of our family guesthouse: bookings, data, finances and back office. There I mapped the booking process, designed a booking and guest CRM, and moved six years of history out of spreadsheets.</p>
-        <p>Along the way I realised I enjoy business problems more than machine problems. Now I want to bring that mindset into business and process analysis roles.</p>
+        <p>Four years as a process engineer taught me to map a process, measure it, then change it.</p>
+        <p>Since 2020 I have also run our family guesthouse&rsquo;s bookings, data, finances and back office, and built its booking CRM. Now I want to do this work full time, in business and process analysis.</p>
         <div class="skills">
           <span>Business process analysis &amp; mapping</span><span>Requirements gathering &amp; documentation</span><span>Excel (automation, reporting)</span><span>SAP user (MM, PP)</span><span>Lean · Six Sigma (Green Belt training)</span><span>Root cause analysis (8D, FMEA)</span><span>AI tools: Claude Code, Copilot Studio</span>
         </div>

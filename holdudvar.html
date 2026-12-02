@@ -452,6 +452,7 @@ YEARS.forEach(y=>{const c=document.createElement('button');c.type='button';c.cla
 themeChart();
 applyStatic();
 render();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>render()); /* a vásznon is Inter legyen (a PEAK SEASON felirat különben talpas betűvel jelent meg) */
 </script>
 </body>
 </html>
