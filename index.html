@@ -109,7 +109,8 @@
   .hero { padding: clamp(56px, 9vw, 120px) 0 clamp(56px, 7vw, 96px); border-bottom: 1px solid var(--line); }
   .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 64px; align-items: end; }
   @media (max-width: 960px) { .hero-grid { grid-template-columns: 1fr; gap: 56px; } }
-  .status { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; color: var(--muted); }
+  .status { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 14px; color: var(--muted); }
+  .status span { white-space: nowrap; }
   .status .dot { width: 7px; height: 7px; border-radius: 50%; background: #2E7D5B; flex: none; }
   :root[data-theme="dark"] .status .dot { background: #5cc08f; }
   .status .sep { color: var(--line-2); }
@@ -127,14 +128,22 @@
   .btn.solid { background: var(--ink); color: var(--bg); border-color: var(--ink); }
   .btn.solid:hover { background: var(--ink-2); }
   .btn .arr { transition: transform .2s; }
+  .btn .ico { width: 16px; height: 16px; flex: none; margin-right: -2px; }
+  @media (max-width: 600px) {
+    .btns { gap: 8px; }
+    .btn { padding: 12px 16px; font-size: 14px; gap: 8px; }
+    .btn.li { width: 46px; justify-content: center; padding: 0; }
+    .btn.li .t, .btn.li .arr { display: none; }
+    .btn.li .ico { margin: 0; width: 18px; height: 18px; }
+  }
+  .btn:hover .arr.ext { transform: translate(2px, -2px); }
   .btn:hover .arr { transform: translateY(2px); }
 
   .hero-index { border-top: 1px solid var(--ink); }
-  /* desktopon a hero kitölti az első képernyőt: a név középen, a projektlista lent */
+  /* desktopon a hero kitölti az első képernyőt; a két blokk alja (gombok / lista utolsó sora) egy vonalban, a pár függőlegesen középen */
   @media (min-width: 961px) and (min-height: 620px) {
-    .hero { padding: 40px 0 48px; }
-    .hero-grid { min-height: calc(100svh - 64px - 88px); align-items: center; }
-    .hero-index { align-self: end; }
+    .hero { display: flex; align-items: center; min-height: calc(100svh - 64px); padding: 48px 0 56px; }
+    .hero-grid { width: 100%; align-items: end; grid-template-columns: minmax(0, 1fr) 320px; column-gap: clamp(64px, 7vw, 120px); }
   }
   @media (max-width: 600px) { .hero-index { display: none; } }
   .hero-index .label { display: block; padding: 14px 0 6px; }
@@ -260,13 +269,14 @@
 <header class="hero" id="top">
   <div class="wrap hero-grid">
     <div>
-      <p class="status"><span class="dot" aria-hidden="true"></span>Open to new opportunities<span class="sep" aria-hidden="true">·</span>Budapest, Hungary</p>
+      <p class="status"><span class="dot" aria-hidden="true"></span><span>Open to new opportunities</span><span class="sep" aria-hidden="true">·</span><span>Budapest, Hungary</span></p>
       <h1><span class="ln">Tamás Gábor</span> Varga</h1>
       <p class="role">Business &amp; Process Analyst</p>
       <p class="sub">Turning complexity into clarity. With four years of process engineering behind me, I turn complex processes and data into clear documentation, reports and working tools.</p>
       <div class="btns">
         <a class="btn solid" href="#work">Explore projects <span class="arr">↓</span></a>
         <a class="btn" href="#contact">Get in touch</a>
+        <a class="btn li" href="https://www.linkedin.com/in/vargatamasgabor/" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg><span class="t">LinkedIn</span> <span class="arr ext">↗</span></a>
       </div>
     </div>
     <div class="hero-index">
