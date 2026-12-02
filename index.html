@@ -109,11 +109,16 @@
   .hero { padding: clamp(72px, 12vw, 150px) 0 clamp(64px, 9vw, 110px); border-bottom: 1px solid var(--line); }
   .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 64px; align-items: end; }
   @media (max-width: 960px) { .hero-grid { grid-template-columns: 1fr; gap: 56px; } }
-  .hero h1 { font-size: clamp(44px, 7vw, 96px); font-weight: 600; letter-spacing: -0.028em; line-height: 1; margin-top: 26px; max-width: 12ch; text-wrap: balance; }
-  .hero .sub { font-size: clamp(17px, 1.6vw, 20px); color: var(--ink-2); max-width: 54ch; margin-top: 30px; line-height: 1.55; }
-  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 30px; font-size: 14px; color: var(--muted); }
-  .meta .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--ink); margin-right: 8px; vertical-align: 1px; }
-  .btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 38px; }
+  .status { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; color: var(--muted); }
+  .status .dot { width: 7px; height: 7px; border-radius: 50%; background: #2E7D5B; flex: none; }
+  :root[data-theme="dark"] .status .dot { background: #5cc08f; }
+  .status .sep { color: var(--line-2); }
+  .hero h1 { font-size: clamp(52px, 8.6vw, 124px); font-weight: 600; letter-spacing: -0.035em; line-height: .95; margin-top: 28px; }
+  .hero h1 .ln { display: block; }
+  .hero .role { font-family: var(--display); font-weight: 600; font-size: clamp(22px, 2.6vw, 34px); letter-spacing: -0.02em; line-height: 1.15; color: var(--ink-2); margin-top: 22px; }
+  .hero .sub { font-size: clamp(17px, 1.5vw, 19px); color: var(--muted); max-width: 52ch; margin-top: 24px; line-height: 1.6; }
+  .hero .sub b { color: var(--ink); font-weight: 600; }
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
   .btn {
     display: inline-flex; align-items: center; gap: 10px;
     padding: 14px 22px; border-radius: 999px; font-size: 15px; font-weight: 600;
@@ -251,13 +256,10 @@
 <header class="hero" id="top">
   <div class="wrap hero-grid">
     <div>
-      <p class="label">Business &amp; Process Analysis</p>
-      <h1>Turning complexity into clarity.</h1>
-      <p class="sub">I&rsquo;m Tamás Gábor Varga, a business and process analyst with four years of process engineering behind me. I turn complex processes and data into clear documentation, reports and working tools.</p>
-      <div class="meta">
-        <span><span class="dot"></span>Open to new opportunities</span>
-        <span>Budapest, Hungary</span>
-      </div>
+      <p class="status"><span class="dot" aria-hidden="true"></span>Open to new opportunities<span class="sep" aria-hidden="true">·</span>Budapest, Hungary</p>
+      <h1><span class="ln">Tamás Gábor</span> Varga</h1>
+      <p class="role">Business &amp; Process Analyst</p>
+      <p class="sub"><b>Turning complexity into clarity.</b> With four years of process engineering behind me, I turn complex processes and data into clear documentation, reports and working tools.</p>
       <div class="btns">
         <a class="btn solid" href="#work">Explore projects <span class="arr">↓</span></a>
         <a class="btn" href="#contact">Get in touch</a>
