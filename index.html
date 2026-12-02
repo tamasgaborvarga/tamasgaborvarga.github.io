@@ -5,19 +5,17 @@
   (function () {
     try {
       var saved = localStorage.getItem('theme');
-      var theme = saved || 'light'; // alapból világos (user kérése, 2026-12-02); sötét csak a kapcsolóval
-      document.documentElement.setAttribute('data-theme', theme);
+      document.documentElement.setAttribute('data-theme', saved || 'light');
     } catch (e) {}
   })();
 </script>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Tamás Gábor Varga — Business &amp; Process Analyst</title>
-<meta name="description" content="Tamás Gábor Varga — business and process analyst with a process engineering background. Selected analytics and web projects." />
-<meta name="color-scheme" content="light dark" />
-<meta name="theme-color" content="#f5f4f0" id="themeColorMeta" />
+<title>Tamás Gábor Varga · Business &amp; Process Analyst</title>
+<meta name="description" content="Tamás Gábor Varga, business and process analyst with a process engineering background. Selected analytics and web projects." />
+<link rel="canonical" href="https://tamasgaborvarga.github.io/" />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="Tamás Gábor Varga — Business &amp; Process Analyst" />
+<meta property="og:title" content="Tamás Gábor Varga · Business &amp; Process Analyst" />
 <meta property="og:description" content="Business and process analyst with a process engineering background. I turn complex processes and data into clear reports and working tools." />
 <meta property="og:url" content="https://tamasgaborvarga.github.io/" />
 <meta property="og:image" content="https://tamasgaborvarga.github.io/og-image.png" />
@@ -25,7 +23,6 @@
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="https://tamasgaborvarga.github.io/og-image.png" />
-<link rel="canonical" href="https://tamasgaborvarga.github.io/" />
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
  {"@type":"Person","@id":"https://tamasgaborvarga.github.io/#me","name":"Tamás Gábor Varga","jobTitle":"Business & Process Analyst","url":"https://tamasgaborvarga.github.io/","sameAs":["https://www.linkedin.com/in/vargatamasgabor/"],"address":{"@type":"PostalAddress","addressLocality":"Budapest","addressCountry":"HU"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Óbuda University"},"knowsAbout":["Business process analysis","Requirements gathering","Process mapping","Root cause analysis","Lean","KPI reporting","Excel"]},
@@ -36,377 +33,407 @@
  {"@type":"CreativeWork","name":"Holdudvar Vendégház Analytics","url":"https://tamasgaborvarga.github.io/holdudvar.html","creator":{"@id":"https://tamasgaborvarga.github.io/#me"}}
 ]}
 </script>
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='7'%20fill='%2316181d'/%3E%3Ctext%20x='16'%20y='22'%20font-family='Arial,sans-serif'%20font-size='13'%20font-weight='700'%20fill='white'%20text-anchor='middle'%3ETGV%3C/text%3E%3C/svg%3E" />
+<meta name="color-scheme" content="light dark" />
+<meta name="theme-color" content="#F5F3EE" id="themeColorMeta" />
+<link rel="icon" href="favicon.ico" sizes="48x48" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Inter+Tight:wght@600;700&display=swap" rel="stylesheet" />
 <style>
+  /* ==========================================================================
+     VERSION B
+     Type    Inter Tight 600 for headings, Inter 400/500 for everything else.
+             Scale: 13 · 14 · 16 · 18 · 24 · 32 · 56 · 80  (fluid where marked)
+     Space   8-point: 8 · 16 · 24 · 32 · 48 · 64 · 96 · 128
+     Radius  6px for images and buttons, 999px for tags. Nothing else is rounded.
+     Colour  ivory · warm grey (About band) · charcoal · terracotta for state only
+             (active nav, hover, focus). No uppercase labels, no decorative marks.
+     ========================================================================== */
   :root { color-scheme: light; }
   :root[data-theme="dark"] { color-scheme: dark; }
-  /* Főoldal 2026-12-02 óta (a korábbi v2.html-ből): editorial + data/product irány, monokróm (akcentusszín nincs — a user döntése).
-     Címbetű: Inter Tight 600. Tartalom a 2026-12-es BA CV-hez igazítva. */
   :root {
-    --bg: #f5f4f0;
-    --surface: #fbfaf7;
-    --ink: #17171a;
-    --ink-2: #3a3a3e;
-    --muted: #6c6b68;
-    --line: #dedcd5;
-    --line-2: #cbc8bf;
-    --shadow: rgba(40, 34, 24, 0.10);
-    --max: 1200px;
-    --gut: clamp(20px, 4vw, 48px);
+    --bg: #F5F3EE;
+    --surface: #E9E6DF;
+    --ink: #202321;
+    --ink-2: #3D403C;
+    --muted: #5E6058;      /* #85877E darkened to reach 4.5:1 on both surfaces */
+    --line: #DAD6CD;
+    --line-2: #C6C2B8;
+    --accent: #A64B3C;
+    --shadow: rgba(32, 35, 33, .26);
+
+    --fs-13: 13px;
+    --fs-14: 14px;
+    --fs-16: 16px;
+    --fs-18: clamp(17px, 1.3vw, 18px);
+    --fs-24: clamp(21px, 1.9vw, 24px);
+    --fs-32: clamp(26px, 2.6vw, 32px);
+    --fs-56: clamp(36px, 4.4vw, 56px);
+    --fs-80: clamp(44px, 5.6vw, 80px);
+
+    --s1: 8px; --s2: 16px; --s3: 24px; --s4: 32px; --s5: 48px; --s6: 64px;
+    --s7: clamp(64px, 7vw, 96px);
+    --s8: clamp(80px, 9vw, 128px);
+
+    --max: 1280px;
+    --gut: clamp(20px, 4vw, 56px);
+    --gap: clamp(16px, 2.2vw, 32px);
+    --r: 6px;
     --display: 'Inter Tight', 'Inter', system-ui, sans-serif;
+    --text: 'Inter', system-ui, sans-serif;
+    --ease: cubic-bezier(.2, .7, .2, 1);
   }
   :root[data-theme="dark"] {
-    --bg: #111112;
-    --surface: #18181a;
-    --ink: #f1efe9;
-    --ink-2: #d6d3cb;
-    --muted: #9b998f;
-    --line: #2a2a2d;
-    --line-2: #3a3a3e;
-    --shadow: rgba(0, 0, 0, 0.45);
+    --bg: #121312;
+    --surface: #1B1C1A;
+    --ink: #ECE9E2;
+    --ink-2: #CFCCC4;
+    --muted: #A2A39A;
+    --line: #2A2B28;
+    --line-2: #3B3C38;
+    --accent: #D27B69;
+    --shadow: rgba(0, 0, 0, .5);
   }
 
+  /* ---------- base ---------- */
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; font-synthesis: none; }
+  html { scroll-behavior: smooth; font-synthesis: none; -webkit-text-size-adjust: 100%; }
   body {
-    font-family: 'Inter', system-ui, sans-serif;
-    background: var(--bg); color: var(--ink);
-    line-height: 1.6; -webkit-font-smoothing: antialiased;
+    font-family: var(--text); font-size: var(--fs-16); line-height: 1.6;
+    background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased;
   }
+  em, i, cite, address, blockquote, q { font-style: normal; }
   a { color: inherit; text-decoration: none; }
+  ul { list-style: none; }
   img { display: block; max-width: 100%; height: auto; }
-  :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 3px; }
+  ::selection { background: var(--ink); color: var(--bg); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+  h1, h2, h3 { font-family: var(--display); font-weight: 600; color: var(--ink); }
   .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gut); }
+  .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); }
   .nowrap { white-space: nowrap; }
+  .small { font-size: var(--fs-14); color: var(--muted); line-height: 1.5; }
+  .skip { position: absolute; left: 12px; top: -60px; z-index: 100; background: var(--ink); color: var(--bg); padding: 10px 14px; font-size: var(--fs-14); border-radius: var(--r); }
+  .skip:focus { top: 12px; }
 
-  /* type */
-  .label {
-    font-family: var(--display); font-size: 12px; font-weight: 600;
-    letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted);
-  }
-  h1, h2, h3 { font-family: var(--display); font-weight: 600; letter-spacing: -0.025em; line-height: 1.05; }
+  /* text link: one style everywhere */
+  .link { display: inline-flex; align-items: baseline; gap: 8px; font-weight: 500; transition: color .2s; }
+  .link .lt { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; text-decoration-color: var(--line-2); transition: text-decoration-color .2s; }
+  .link:hover { color: var(--accent); }
+  .link:hover .lt { text-decoration-color: currentColor; }
+  .arr { display: inline-block; text-decoration: none; transition: transform .25s var(--ease); }
+  .link:hover .arr { transform: translateX(3px); }
+  .link:hover .arr.ext, .btn:hover .arr.ext, .c-links a:hover .arr { transform: translate(2px, -2px); }
 
-  /* NAV */
-  nav {
-    position: sticky; top: 0; z-index: 50;
-    background: color-mix(in srgb, var(--bg) 88%, transparent);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--line);
-  }
-  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
-  .brand { font-family: var(--display); font-weight: 700; font-size: 18px; letter-spacing: -0.02em; }
-  .nav-r { display: flex; align-items: center; gap: 28px; }
-  .nav-r a { font-size: 14px; font-weight: 500; color: var(--muted); transition: color .2s; }
+  /* ---------- nav ---------- */
+  .nav { position: sticky; top: 0; z-index: 50; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { font-family: var(--display); font-weight: 700; font-size: 18px; letter-spacing: -0.02em; padding: 10px 0; }
+  .nav-r { display: flex; align-items: center; gap: clamp(16px, 3vw, 32px); }
+  .nav-r a { position: relative; font-size: var(--fs-14); font-weight: 500; color: var(--muted); padding: 12px 0; transition: color .2s; }
+  .nav-r a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 6px; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .35s var(--ease); }
   .nav-r a:hover, .nav-r a[aria-current="true"] { color: var(--ink); }
-  .theme-toggle {
-    display: inline-flex; align-items: center; justify-content: center;
-    width: 34px; height: 34px; border: 0; background: none; color: var(--muted); cursor: pointer;
-  }
+  .nav-r a[aria-current="true"]::after { transform: scaleX(1); }
+  .theme-toggle { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-right: -12px; border: 0; background: none; color: var(--muted); cursor: pointer; transition: color .2s; }
   .theme-toggle:hover { color: var(--ink); }
   .theme-toggle svg { width: 18px; height: 18px; }
   .theme-toggle .i-sun { display: none; }
   :root[data-theme="dark"] .theme-toggle .i-sun { display: block; }
   :root[data-theme="dark"] .theme-toggle .i-moon { display: none; }
-  @media (max-width: 560px) { .nav-r { gap: 16px; } .theme-toggle { margin-right: -8px; } }
-  @media (max-width: 340px) { .nav-r { gap: 12px; } .nav-r a { font-size: 13px; } }
+  @media (max-width: 340px) { .nav-r { gap: 12px; } .nav-r a { font-size: var(--fs-13); } }
 
-  /* HERO */
-  .hero { padding: clamp(56px, 9vw, 120px) 0 clamp(56px, 7vw, 96px); border-bottom: 1px solid var(--line); }
-  .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 64px; align-items: end; }
-  @media (max-width: 960px) { .hero-grid { grid-template-columns: 1fr; gap: 56px; } }
-  .status { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 14px; color: var(--muted); }
+  /* ---------- hero ---------- */
+  .hero { padding: var(--s7) 0; border-bottom: 1px solid var(--line); }
+  .hero .grid { row-gap: var(--s5); align-items: end; }
+  .hero-copy { grid-column: 1 / span 7; }
+  .status { display: flex; flex-wrap: wrap; gap: 0 var(--s1); }
   .status span { white-space: nowrap; }
-  .status .dot { width: 7px; height: 7px; border-radius: 50%; background: #2E7D5B; flex: none; }
-  :root[data-theme="dark"] .status .dot { background: #5cc08f; }
-  .status .sep { color: var(--line-2); }
-  .hero h1 { font-size: clamp(44px, 5.6vw, 80px); font-weight: 600; letter-spacing: -0.032em; line-height: 1; margin-top: 24px; }
-  @media (max-width: 700px) { .hero h1 .ln { display: block; } }
-  .hero .role { font-family: var(--display); font-weight: 600; font-size: clamp(21px, 2vw, 28px); letter-spacing: -0.02em; line-height: 1.15; color: var(--ink-2); margin-top: 16px; }
-  .hero .sub { font-size: clamp(17px, 1.5vw, 19px); color: var(--muted); max-width: 52ch; margin-top: 24px; line-height: 1.6; }
-  .btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
-  .btn {
-    display: inline-flex; align-items: center; gap: 10px;
-    padding: 14px 22px; border-radius: 999px; font-size: 15px; font-weight: 600;
-    border: 1px solid var(--line-2); transition: background .2s, color .2s, border-color .2s;
-  }
+  .hero h1 { font-size: var(--fs-80); line-height: 1; letter-spacing: -0.032em; margin-top: var(--s3); }
+  .role { font-family: var(--display); font-weight: 600; font-size: var(--fs-24); letter-spacing: -0.015em; line-height: 1.25; color: var(--ink-2); margin-top: var(--s2); }
+  .hero .lead { margin-top: var(--s3); max-width: 50ch; }
+  .lead { font-size: var(--fs-18); line-height: 1.6; color: var(--ink-2); }
+  .btns { display: flex; flex-wrap: wrap; gap: var(--s1); margin-top: var(--s4); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--s1); min-height: 48px; padding: 0 22px; font-size: 15px; font-weight: 500; border: 1px solid var(--line-2); border-radius: var(--r); transition: background .2s, color .2s, border-color .2s; }
   .btn:hover { border-color: var(--ink); }
-  .btn.solid { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-  .btn.solid:hover { background: var(--ink-2); }
-  /* desktopon a projektek már az első képernyőn látszanak: nincs Explore gomb, a Get in touch az elsődleges */
-  @media (min-width: 961px) {
-    .btn.explore { display: none; }
-    .btn.touch { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-    .btn.touch:hover { background: var(--ink-2); }
-  }
-  .btn .arr { transition: transform .2s; }
-  .btn .ico { width: 16px; height: 16px; flex: none; margin-right: -2px; }
+  .btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .btn.primary:hover { background: var(--ink-2); border-color: var(--ink-2); }
+  .btn:active { transform: scale(.98); }
+  .btn .ico { width: 16px; height: 16px; flex: none; }
+  .btn:hover .arr.down { transform: translateY(2px); }
+  @media (min-width: 961px) { .btn.explore { display: none; } }
+  @media (max-width: 960px) { .btn.touch { background: none; color: var(--ink); border-color: var(--line-2); } }
   @media (max-width: 600px) {
-    .btns { gap: 8px; }
-    .btn { padding: 12px 16px; font-size: 14px; gap: 8px; }
-    .btn.li { width: 46px; justify-content: center; padding: 0; }
+    .btn { padding: 0 14px; font-size: var(--fs-14); min-height: 46px; }
+    .btn.li { width: 46px; padding: 0; }
     .btn.li .t, .btn.li .arr { display: none; }
-    .btn.li .ico { margin: 0; width: 18px; height: 18px; }
+    .btn.li .ico { width: 18px; height: 18px; }
   }
-  .btn:hover .arr.ext { transform: translate(2px, -2px); }
-  .btn:hover .arr { transform: translateY(2px); }
 
-  .hero-index { border-top: 1px solid var(--ink); }
-  /* desktopon kompakt hero: a két blokk alja egy vonalban, az első képernyőn már látszik a Work szekció eleje */
-  @media (min-width: 961px) {
-    .hero { padding: clamp(64px, 6vw, 88px) 0 clamp(56px, 5vw, 72px); }
-    .hero-grid { width: 100%; align-items: end; grid-template-columns: minmax(0, 1fr) 320px; column-gap: clamp(64px, 7vw, 120px); }
-  }
-  @media (max-width: 600px) { .hero-index { display: none; } }
-  .hero-index .label { display: block; padding: 14px 0 6px; }
-  .hero-index a {
-    display: grid; grid-template-columns: 34px 1fr auto; gap: 8px; align-items: baseline;
-    padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 15px; font-weight: 500;
-    transition: padding .25s;
-  }
-  .hero-index a span:first-child { font-family: var(--display); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
-  .hero-index a span:last-child { color: var(--muted); font-size: 13px; }
-  .hero-index a:hover { padding-left: 6px; }
+  .index { grid-column: 9 / -1; }
+  .index h2 { font-family: var(--text); font-size: var(--fs-14); font-weight: 500; color: var(--muted); padding-bottom: var(--s1); border-bottom: 1px solid var(--ink); }
+  .index a { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s2); padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 15px; font-weight: 500; transition: color .2s, padding .3s var(--ease); }
+  .index a span:last-child { font-size: var(--fs-14); font-weight: 400; color: var(--muted); }
+  .index a:hover { color: var(--accent); padding-left: 6px; }
+  @media (max-width: 960px) { .hero-copy, .index { grid-column: 1 / -1; } }
+  @media (max-width: 600px) { .index { display: none; } }
 
-  /* SECTIONS */
-  section { padding: clamp(56px, 6.5vw, 88px) 0; border-bottom: 1px solid var(--line); scroll-margin-top: 64px; }
-  .sec-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: end; margin-bottom: clamp(36px, 4.5vw, 56px); }
-  @media (max-width: 860px) { .sec-head { grid-template-columns: 1fr; gap: 18px; } }
-  .sec-head h2 { font-size: clamp(36px, 5.4vw, 68px); margin-top: 14px; }
-  .sec-head p { color: var(--ink-2); font-size: 17px; max-width: 46ch; }
-  .sec-head.solo { grid-template-columns: 1fr; }
-  .sec-head.solo h2 { max-width: 18ch; text-wrap: balance; }
+  /* ---------- sections ---------- */
+  section { padding: var(--s8) 0; scroll-margin-top: 64px; }
+  .sec-head { margin-bottom: var(--s6); row-gap: var(--s2); align-items: end; }
+  .sec-head h2 { grid-column: 1 / span 8; font-size: var(--fs-56); line-height: 1.05; letter-spacing: -0.03em; text-wrap: balance; }
+  .sec-head .lead { grid-column: 9 / -1; font-size: var(--fs-16); max-width: 36ch; padding-bottom: 6px; }
+  @media (max-width: 960px) { .sec-head h2, .sec-head .lead { grid-column: 1 / -1; } .sec-head .lead { max-width: 52ch; } }
 
-  .group { display: flex; align-items: baseline; gap: 16px; padding: 16px 0; border-top: 1px solid var(--ink); margin: 0 0 32px; }
-  .group h3 { font-size: 22px; letter-spacing: -0.02em; }
-  .group .n { font-family: var(--display); font-weight: 600; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
-  .group p { margin-left: auto; color: var(--muted); font-size: 14px; text-align: right; }
-  @media (max-width: 700px) { .group { flex-wrap: wrap; } .group p { margin-left: 0; text-align: left; width: 100%; } }
-  .group + * { margin-top: 0; }
-  .group-gap { height: clamp(16px, 3vw, 40px); }
+  .group { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px var(--s3); padding-top: var(--s2); border-top: 1px solid var(--line-2); margin-bottom: var(--s5); }
+  .group h3 { font-family: var(--text); font-size: var(--fs-16); font-weight: 500; line-height: 1.4; }
+  .group + .case { margin-top: 0; }
+  .group.next { margin-top: var(--s7); }
 
-  /* PROJECT — feature row */
-  .proj { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 4vw, 56px); align-items: center; margin-bottom: clamp(48px, 6vw, 80px); }
-  .proj.flip { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
-  .proj.flip .shot { order: 2; }
-  @media (max-width: 860px) { .proj, .proj.flip { grid-template-columns: 1fr; } .proj.flip .shot { order: 0; } }
-  .shot { display: block; position: relative; overflow: hidden; border-radius: 6px; border: 1px solid var(--line); background: var(--surface); box-shadow: 0 18px 40px -18px var(--shadow); }
-  .shot img { width: 100%; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
-  .shot:hover img { transform: scale(1.015); }
-  .shot.bare { border: 0; background: none; box-shadow: none; border-radius: 0; overflow: visible; }
-  .shot.bare:hover img { transform: none; }
-  .shot .th-d { display: none; }
-  :root[data-theme="dark"] .shot:not(.bare) img { filter: brightness(.86) contrast(1.04); }
-  :root[data-theme="dark"] .shot:not(.bare):hover img { filter: none; }
-  :root[data-theme="dark"] .shot .th-l { display: none; }
-  :root[data-theme="dark"] .shot .th-d { display: block; }
+  /* ---------- projects ---------- */
+  .case + .case, .case + .pair { margin-top: var(--s7); }
+  .shot { display: block; }
+  .shot .frame { display: block; overflow: hidden; border-radius: var(--r); box-shadow: 0 0 0 1px var(--line), 0 24px 48px -28px var(--shadow); transition: transform .5s var(--ease), box-shadow .5s var(--ease); }
+  .shot:hover .frame { transform: translateY(-4px); box-shadow: 0 0 0 1px var(--line-2), 0 32px 56px -28px var(--shadow); }
+  .shot img { width: 100%; }
+  .shot.bare { padding: 0 clamp(0px, 5vw, 80px); }
+  .shot.bare img { transition: transform .5s var(--ease); }
+  .shot.bare:hover img { transform: translateY(-4px); }
+  :root[data-theme="dark"] .shot .frame { box-shadow: 0 0 0 1px var(--line-2); }
+  :root[data-theme="dark"] .shot .frame img { filter: brightness(.88); }
 
-  .p-head { display: flex; align-items: baseline; gap: 14px; }
-  .p-head .n { font-family: var(--display); font-size: 13px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
-  .proj h4 { font-family: var(--display); font-size: clamp(28px, 3vw, 40px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.05; margin-top: 10px; }
-  .proj .lede { font-size: 17px; color: var(--ink-2); margin-top: 14px; }
-  .facts { margin-top: 26px; border-top: 1px solid var(--line); }
-  .facts div { display: grid; grid-template-columns: 96px 1fr; gap: 14px; padding: 13px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; line-height: 1.55; }
-  .facts dt { font-family: var(--display); font-size: 11.5px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
+  .p-title { font-size: var(--fs-32); line-height: 1.1; letter-spacing: -0.028em; }
+  .p-title a { transition: color .2s; }
+  .p-title a:hover { color: var(--accent); }
+  .p-cat { margin-top: var(--s1); }
+  .p-lede { font-size: var(--fs-18); line-height: 1.55; color: var(--ink-2); margin-top: var(--s2); max-width: 46ch; }
+  .facts { border-top: 1px solid var(--line-2); }
+  .facts div { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: var(--s2); padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 15px; line-height: 1.5; }
+  .facts dt { font-size: var(--fs-14); color: var(--muted); padding-top: 1px; }
   .facts dd { color: var(--ink-2); }
-  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 20px; }
-  .tags span { font-size: 12.5px; color: var(--muted); border: 1px solid var(--line-2); border-radius: 999px; padding: 4px 11px; }
-  .go { display: inline-flex; align-items: center; gap: 8px; margin-top: 24px; font-weight: 600; font-size: 15px; border-bottom: 1px solid var(--ink); padding-bottom: 3px; }
-  .go .arr { transition: transform .2s; }
-  .go:hover .arr { transform: translate(2px, -2px); }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: var(--s2); }
+  .tags li { font-size: var(--fs-13); color: var(--muted); border: 1px solid var(--line-2); border-radius: 999px; padding: 4px 12px; }
+  .p-link { margin-top: var(--s3); }
 
-  /* PROJECT — pair */
-  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 4vw, 48px); }
-  @media (max-width: 860px) { .pair { grid-template-columns: 1fr; gap: 64px; } }
-  .pair .proj { grid-template-columns: 1fr; margin-bottom: 0; gap: 28px; align-content: start; }
-  .pair .proj h4 { font-size: clamp(26px, 2.4vw, 32px); }
+  /* wide: image full width, text below in two columns */
+  .case.wide .info { margin-top: var(--s4); row-gap: var(--s3); align-items: start; }
+  .case.wide .info .main { grid-column: 1 / span 6; }
+  .case.wide .info .side { grid-column: 8 / -1; }
+  /* split: image 7 columns, text 4 */
+  .case.split { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); row-gap: var(--s4); align-items: center; }
+  .case.split .shot { grid-column: 1 / span 7; }
+  .case.split .text { grid-column: 9 / -1; }
+  .case.split .facts, .pair .facts { margin-top: var(--s3); }
+  .case.split.flip .shot { grid-column: 6 / -1; grid-row: 1; }
+  .case.split.flip .text { grid-column: 1 / span 4; grid-row: 1; }
+  /* pair: two stacked cards */
+  .pair { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--gap); row-gap: var(--s7); }
+  .pair .text { margin-top: var(--s4); }
+  @media (max-width: 960px) {
+    .case.wide .info .main, .case.wide .info .side, .case.split .shot, .case.split .text, .case.split.flip .shot, .case.split.flip .text { grid-column: 1 / -1; grid-row: auto; }
+  }
+  @media (max-width: 860px) { .pair { grid-template-columns: 1fr; } }
 
-  /* ABOUT */
-  .about-grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(40px, 6vw, 96px); }
-  @media (max-width: 860px) { .about-grid { grid-template-columns: 1fr; } }
-  .story p { font-size: clamp(18px, 1.7vw, 21px); line-height: 1.6; color: var(--ink-2); }
-  .story p + p { margin-top: 20px; }
-  .sk { margin-top: clamp(40px, 5vw, 64px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px clamp(24px, 3vw, 48px); border-top: 1px solid var(--ink); padding-top: 20px; }
-  .sk .tools, .sk .sk-l { grid-column: 1 / -1; }
-  .sk .sk-l { margin: 0 0 -12px; }
-  @media (max-width: 860px) { .sk { grid-template-columns: 1fr; gap: 22px; } }
-  .sk-g h3 { font-family: var(--body); font-size: 13px; font-weight: 600; color: var(--ink); letter-spacing: 0; margin-bottom: 10px; }
-  .skills { display: flex; flex-wrap: wrap; gap: 8px; }
-  .tools { font-size: 14px; color: var(--muted); padding-top: 16px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
-  .tools .label { margin: 0; }
-  .skills span { font-size: 14px; font-weight: 500; border: 1px solid var(--line-2); border-radius: 999px; padding: 8px 15px; }
-  .tl { border-top: 1px solid var(--ink); }
-  .tl .label { display: block; padding: 14px 0 4px; }
-  .tl-row { display: grid; grid-template-columns: 112px 1fr; gap: 16px; padding: 20px 0; border-bottom: 1px solid var(--line); }
-  .tl-row .when { font-family: var(--display); font-weight: 600; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
-  .tl-row .role { font-weight: 600; font-size: 17px; }
-  .tl-row .org { color: var(--muted); font-size: 15px; margin-top: 2px; }
+  /* ---------- about ---------- */
+  #about { background: var(--surface); }
+  :root[data-theme="dark"] #about { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .about-grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(40px, 6vw, 96px); align-items: start; }
+  @media (max-width: 860px) { .about-grid { grid-template-columns: 1fr; gap: var(--s6); } }
+  .story p { font-size: clamp(18px, 1.6vw, 21px); line-height: 1.6; color: var(--ink); max-width: 54ch; }
+  .story p + p { margin-top: var(--s3); color: var(--ink-2); }
 
-  /* CONTACT */
-  #contact { border-bottom: 0; }
-  .contact h2 { font-size: clamp(48px, 8vw, 104px); font-weight: 600; letter-spacing: -0.028em; line-height: 1; }
-  .contact .sub { color: var(--ink-2); font-size: 18px; margin-top: 24px; max-width: 44ch; }
-  .c-links { display: grid; grid-template-columns: 1fr 1fr; margin-top: 56px; border-top: 1px solid var(--ink); }
-  @media (max-width: 700px) { .c-links { grid-template-columns: 1fr; } }
-  .c-links a { display: flex; flex-direction: column; gap: 6px; padding: 24px 0; border-bottom: 1px solid var(--line); }
-  .c-links a:first-child { padding-right: 24px; }
-  @media (min-width: 701px) { .c-links a + a { padding-left: 24px; border-left: 1px solid var(--line); } }
-  .c-links .v { font-family: var(--display); font-size: clamp(20px, 2.4vw, 28px); font-weight: 600; letter-spacing: -0.02em; display: flex; justify-content: space-between; gap: 12px; }
-  .c-links .v .arr { transition: transform .2s; }
-  .c-links a:hover .v .arr { transform: translate(3px, -3px); }
+  .exp h3 { font-size: var(--fs-24); line-height: 1.2; letter-spacing: -0.02em; padding-bottom: 12px; border-bottom: 1px solid var(--ink); }
+  .tl li { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: var(--s2); padding: var(--s2) 0; border-bottom: 1px solid var(--line-2); align-items: baseline; }
+  .tl .when { font-size: var(--fs-14); color: var(--muted); font-variant-numeric: tabular-nums; }
+  .tl .what { display: block; font-family: var(--display); font-weight: 600; font-size: clamp(17px, 1.4vw, 19px); letter-spacing: -0.015em; line-height: 1.3; }
+  .tl .where { display: block; font-size: 15px; color: var(--ink-2); margin-top: 2px; }
 
-  footer { padding: 36px 0 44px; color: var(--muted); font-size: 13px; }
-  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .skl { margin-top: var(--s7); border-top: 1px solid var(--ink); padding-top: var(--s3); }
+  .skl > h3 { font-size: var(--fs-18); line-height: 1.3; letter-spacing: -0.01em; margin-bottom: var(--s3); }
+  .sk { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s4) var(--gap); }
+  @media (max-width: 860px) { .sk { grid-template-columns: 1fr; gap: var(--s3); } }
+  .sk h4 { font-size: 15px; font-weight: 500; margin-bottom: 12px; }
+  .pills { display: flex; flex-wrap: wrap; gap: var(--s1); }
+  .pills li { font-size: var(--fs-14); border: 1px solid var(--line-2); border-radius: 999px; padding: 6px 14px; }
+  .tools { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px var(--s3); margin-top: var(--s4); padding-top: var(--s2); border-top: 1px solid var(--line-2); font-size: 15px; color: var(--ink-2); }
+  .tools h4 { font-size: 15px; font-weight: 500; color: var(--ink); }
 
-  /* reveal */
-  .js .rv { opacity: 0; transform: translateY(14px); transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1); }
+  /* ---------- contact ---------- */
+  .contact .sec-head { margin-bottom: 0; }
+  .contact .lead { grid-column: 1 / span 7; margin-top: var(--s3); max-width: 46ch; }
+  .c-links { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; margin-top: var(--s6); border-top: 1px solid var(--ink); }
+  .c-links a { display: flex; flex-direction: column; gap: 4px; padding: var(--s3) 0; border-bottom: 1px solid var(--line-2); transition: color .2s; }
+  .c-links a + a { padding-left: var(--s3); border-left: 1px solid var(--line-2); }
+  .c-links a:first-child { padding-right: var(--s3); }
+  .c-links .v { font-family: var(--display); font-weight: 600; font-size: var(--fs-32); letter-spacing: -0.025em; line-height: 1.15; display: flex; justify-content: space-between; align-items: baseline; gap: var(--s2); }
+  .c-links .arr { font-family: var(--text); font-weight: 400; font-size: .6em; }
+  .c-links a:hover { color: var(--accent); }
+  @media (max-width: 960px) { .contact .lead { grid-column: 1 / -1; } }
+  @media (max-width: 400px) { .c-links .v { font-size: 20px; } }
+  @media (max-width: 700px) {
+    .c-links { grid-template-columns: 1fr; }
+    .c-links a:first-child { padding-right: 0; }
+    .c-links a + a { padding-left: 0; border-left: 0; }
+  }
+
+  footer { border-top: 1px solid var(--line); padding: var(--s3) 0 var(--s5); }
+  footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 8px var(--s3); flex-wrap: wrap; }
+  footer nav { display: flex; gap: var(--s3); }
+  footer a { display: inline-flex; align-items: center; min-height: 32px; transition: color .2s; }
+  footer a:hover { color: var(--ink); }
+
+  /* ---------- motion ---------- */
+  .js .rv { opacity: 0; transform: translateY(16px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
   .js .rv.in { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .js .rv { opacity: 1; transform: none; transition: none; }
-    .shot img, .btn .arr, .go .arr, .hero-index a { transition: none; }
+    *, *::before, *::after { transition-duration: 0s !important; }
+    .shot:hover .frame, .shot.bare:hover img { transform: none; }
   }
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-<nav>
+<nav class="nav" aria-label="Main">
   <div class="wrap">
-    <a class="brand" href="#top">TGV</a>
+    <a class="brand" href="#top" aria-label="Tamás Gábor Varga, back to top">TGV</a>
     <div class="nav-r">
       <a href="#work">Work</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
-      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">
-        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Dark mode" aria-pressed="false">
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
       </button>
     </div>
   </div>
 </nav>
 
 <header class="hero" id="top">
-  <div class="wrap hero-grid">
-    <div>
-      <p class="status"><span class="dot" aria-hidden="true"></span><span>Open to new opportunities</span><span class="sep" aria-hidden="true">·</span><span>Budapest, Hungary</span></p>
-      <h1><span class="ln">Tamás Gábor</span> Varga</h1>
+  <div class="wrap grid">
+    <div class="hero-copy">
+      <p class="status small"><span>Open to new opportunities</span><span aria-hidden="true">·</span><span>Budapest, Hungary</span></p>
+      <h1>Tamás Gábor Varga</h1>
       <p class="role">Business &amp; Process Analyst</p>
-      <p class="sub">Turning complexity into clarity. With four years of process engineering behind me, I turn complex processes and data into clear documentation, reports and working tools.</p>
+      <p class="lead">Turning complexity into clarity. With four years of process engineering behind me, I turn complex processes and data into clear documentation, reports and working tools.</p>
       <div class="btns">
-        <a class="btn solid explore" href="#work">Explore projects <span class="arr">↓</span></a>
-        <a class="btn touch" href="#contact">Get in touch</a>
-        <a class="btn li" href="https://www.linkedin.com/in/vargatamasgabor/" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg><span class="t">LinkedIn</span> <span class="arr ext">↗</span></a>
+        <a class="btn primary explore" href="#work">Explore projects <span class="arr down" aria-hidden="true">↓</span></a>
+        <a class="btn primary touch" href="#contact">Get in touch</a>
+        <a class="btn li" href="https://www.linkedin.com/in/vargatamasgabor/" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg><span class="t">LinkedIn</span> <span class="arr ext" aria-hidden="true">↗</span></a>
       </div>
     </div>
-    <div class="hero-index">
-      <span class="label">Selected work</span>
-      <a href="#p-concepts"><span>01</span><span>Website Concepts</span><span>Web</span></a>
-      <a href="#p-physio"><span>02</span><span>Physio &amp; More</span><span>Web</span></a>
-      <a href="#p-jsa"><span>03</span><span>Job Search Analytics</span><span>Data</span></a>
-      <a href="#p-worldcup"><span>04</span><span>World Cup Tipping Game</span><span>Data</span></a>
-      <a href="#p-holdudvar"><span>05</span><span>Holdudvar Analytics</span><span>Data</span></a>
-    </div>
+
+    <nav class="index" aria-labelledby="idx-h">
+      <h2 id="idx-h">Selected work</h2>
+      <a href="#p-concepts"><span>Website Concepts</span><span>Web</span></a>
+      <a href="#p-physio"><span>Physio &amp; More</span><span>Web</span></a>
+      <a href="#p-holdudvar"><span>Holdudvar Analytics</span><span>Data</span></a>
+      <a href="#p-jsa"><span>Job Search Analytics</span><span>Data</span></a>
+      <a href="#p-worldcup"><span>World Cup Tipping Game</span><span>Data</span></a>
+    </nav>
   </div>
 </header>
 
-<main>
+<main id="main">
 <section id="work">
   <div class="wrap">
-    <div class="sec-head rv">
-      <div>
-        <p class="label">Work</p>
-        <h2>Selected projects</h2>
-      </div>
-      <p>Built on my own time, each one around a real problem — and each one live, so you can try it yourself.</p>
+    <div class="grid sec-head rv">
+      <h2>Selected projects</h2>
+      <p class="lead">Built on my own time, each one around a real problem. Each one is live, so you can try it yourself.</p>
     </div>
 
-    <div class="group rv"><span class="n">01</span><h3>Web &amp; Digital Products</h3><p>Websites and digital experiences for businesses</p></div>
+    <div class="group rv"><h3>Web &amp; Digital Products</h3><p class="small">Websites and digital experiences for businesses</p></div>
 
-    <article class="proj rv" id="p-concepts">
+    <article class="case wide rv" id="p-concepts">
       <a class="shot bare" href="work.html" aria-label="Website Concepts case studies">
-        <img class="th-l" src="work/kertvellesy-duo-light.webp" width="1876" height="1188" alt="Kertvéllesy website concept on a MacBook and an iPhone" loading="lazy" />
-        <img class="th-d" src="work/kertvellesy-duo-dark.webp" width="1876" height="1188" alt="" loading="lazy" />
+        <img src="img/concepts-duo.webp" width="1876" height="1188" alt="Kertvéllesy website concept on a MacBook and an iPhone" loading="lazy" decoding="async" />
       </a>
-      <div>
-        <div class="p-head"><span class="n">01</span><span class="label">Web design · UX · Content</span></div>
-        <h4>Website Concepts</h4>
-        <p class="lede">New websites for three Hungarian businesses: an architecture studio, a metal recycler and a concrete supplier.</p>
-        <dl class="facts">
-          <div><dt>Goal</dt><dd>Show each business what its site could be, built from its own content.</dd></div>
-          <div><dt>Built</dt><dd>Three redesigns, a new ALCUFER logo and a live logo intro for Józsa.</dd></div>
-        </dl>
-        <div class="tags"><span>Redesign</span><span>Brand identity</span><span>Content migration</span><span>Technical SEO</span></div>
-        <a class="go" href="work.html">Read the case studies <span class="arr">→</span></a>
+      <div class="grid info">
+        <div class="main">
+          <h3 class="p-title"><a href="work.html">Website Concepts</a></h3>
+          <p class="p-cat small">Web design · UX · Content</p>
+          <p class="p-lede">New websites for three Hungarian businesses: an architecture studio, a metal recycler and a concrete supplier.</p>
+        </div>
+        <div class="side">
+          <dl class="facts">
+            <div><dt>Goal</dt><dd>Show each business what its site could be, built from its own content.</dd></div>
+            <div><dt>Built</dt><dd>Three redesigns, a new ALCUFER logo and a live logo intro for Józsa.</dd></div>
+          </dl>
+          <ul class="tags"><li>Redesign</li><li>Brand identity</li><li>Content migration</li><li>Technical SEO</li></ul>
+          <p class="p-link"><a class="link" href="work.html"><span class="lt">Read the case studies</span><span class="arr" aria-hidden="true">→</span></a></p>
+        </div>
       </div>
     </article>
 
-    <article class="proj flip rv" id="p-physio">
-      <a class="shot" href="https://physioandmore.hu/" target="_blank" rel="noopener" aria-label="Open physioandmore.hu">
-        <img src="v2/physio.webp" width="1440" height="900" alt="Physio &amp; More homepage: headline over a photo of the treatment room" loading="lazy" />
+    <article class="case split rv" id="p-physio">
+      <a class="shot" href="https://physioandmore.hu/" target="_blank" rel="noopener" aria-label="Open physioandmore.hu (opens in a new tab)">
+        <span class="frame"><img src="v2/physio.webp" width="1440" height="900" alt="Physio &amp; More homepage: headline over a photo of the treatment room" loading="lazy" decoding="async" /></span>
       </a>
-      <div>
-        <div class="p-head"><span class="n">02</span><span class="label">Web development · Responsive UI</span></div>
-        <h4>Physio &amp; More</h4>
-        <p class="lede">Website for a physiotherapy practice in Tiszafüred.</p>
+      <div class="text">
+        <h3 class="p-title">Physio &amp; More</h3>
+        <p class="p-cat small">Web development · Responsive UI</p>
+        <p class="p-lede">Website for a physiotherapy practice in Tiszafüred.</p>
         <dl class="facts">
           <div><dt>Goal</dt><dd>A calm first impression that leads visitors to book.</dd></div>
           <div><dt>Built</dt><dd>Responsive single page: services, gallery, prices and contact.</dd></div>
         </dl>
-        <div class="tags"><span>Static HTML</span><span>Tailwind CSS</span><span>Vanilla JS</span></div>
-        <a class="go" href="https://physioandmore.hu/" target="_blank" rel="noopener">physioandmore.hu <span class="arr">↗</span></a>
+        <ul class="tags"><li>Static HTML</li><li>Tailwind CSS</li><li>Vanilla JS</li></ul>
+        <p class="p-link"><a class="link" href="https://physioandmore.hu/" target="_blank" rel="noopener"><span class="lt">physioandmore.hu</span><span class="arr ext" aria-hidden="true">↗</span></a></p>
       </div>
     </article>
 
-    <div class="group-gap"></div>
-    <div class="group rv"><span class="n">02</span><h3>Analytics &amp; Business Tools</h3><p>Dashboards that turn messy data into decisions</p></div>
+    <div class="group next rv"><h3>Analytics &amp; Business Tools</h3><p class="small">Dashboards that turn messy data into decisions</p></div>
 
-    <article class="proj rv" id="p-jsa">
-      <a class="shot" href="https://job-search-analytics.vtamasgabor.workers.dev/" target="_blank" rel="noopener" aria-label="Open Job Search Analytics">
-        <img src="v2/jsa.webp" width="1440" height="900" alt="Job Search Analytics dashboard: KPI row, application-flow Sankey, applications over time" loading="lazy" />
-      </a>
-      <div>
-        <div class="p-head"><span class="n">03</span><span class="label">Data analytics · Dashboard · Product thinking</span></div>
-        <h4>Job Search Analytics</h4>
-        <p class="lede">My own job search, tracked like any business process, from an anonymised log.</p>
+    <article class="case split flip rv" id="p-holdudvar">
+      <a class="shot" href="holdudvar.html" aria-label="Open Holdudvar Vendégház Analytics">
+          <span class="frame"><img src="img/holdudvar.webp" width="2872" height="1677" alt="Holdudvar Vendégház Analytics: season filters, KPI cards and seasonal demand chart" loading="lazy" decoding="async" /></span>
+        </a>
+      <div class="text">
+        <h3 class="p-title">Holdudvar Vendégház Analytics</h3>
+        <p class="p-cat small">Hospitality · Business intelligence</p>
         <dl class="facts">
-          <div><dt>Goal</dt><dd>Measure what happens to applications instead of guessing.</dd></div>
-          <div><dt>Built</dt><dd>KPI row, a hand-drawn SVG Sankey, response and rejection timing.</dd></div>
-        </dl>
-        <div class="tags"><span>Vanilla JS</span><span>Chart.js</span><span>SVG</span><span>Cloudflare Workers</span></div>
-        <a class="go" href="https://job-search-analytics.vtamasgabor.workers.dev/" target="_blank" rel="noopener">Open the dashboard <span class="arr">↗</span></a>
+            <div><dt>Goal</dt><dd>Understand demand at our family guesthouse.</dd></div>
+            <div><dt>Built</dt><dd>Six seasons of booking data: seasonality, channels and guest profile.</dd></div>
+          </dl>
+        <p class="p-link"><a class="link" href="holdudvar.html"><span class="lt">Open the dashboard</span><span class="arr" aria-hidden="true">→</span></a></p>
       </div>
     </article>
 
     <div class="pair">
-      <article class="proj rv" id="p-worldcup">
-        <a class="shot" href="https://zollner-2026-vb.vtamasgabor.workers.dev" target="_blank" rel="noopener" aria-label="Open the World Cup tipping game dashboard">
-          <img src="v2/worldcup.webp" width="1440" height="900" alt="World Cup tipping game dashboard: points race of all players over 104 matches, the leader highlighted" loading="lazy" />
+
+
+      <article class="rv" id="p-jsa">
+        <a class="shot" href="https://job-search-analytics.vtamasgabor.workers.dev/" target="_blank" rel="noopener" aria-label="Open Job Search Analytics (opens in a new tab)">
+        <span class="frame"><img src="v2/jsa.webp" width="2880" height="1800" alt="Job Search Analytics dashboard: KPI row, application-flow Sankey, applications over time" loading="lazy" decoding="async" /></span>
+      </a>
+        <div class="text">
+          <h3 class="p-title">Job Search Analytics</h3>
+          <p class="p-cat small">Data analytics · Dashboard · Product thinking</p>
+          <p class="p-lede">My own job search, tracked like any business process, from an anonymised log.</p>
+          <dl class="facts">
+            <div><dt>Goal</dt><dd>Measure what happens to applications instead of guessing.</dd></div>
+            <div><dt>Built</dt><dd>KPI row, a hand-drawn SVG Sankey, response and rejection timing.</dd></div>
+          </dl>
+          <ul class="tags"><li>Vanilla JS</li><li>Chart.js</li><li>SVG</li><li>Cloudflare Workers</li></ul>
+          <p class="p-link"><a class="link" href="https://job-search-analytics.vtamasgabor.workers.dev/" target="_blank" rel="noopener"><span class="lt">Open the dashboard</span><span class="arr ext" aria-hidden="true">↗</span></a></p>
+        </div>
+      </article>
+
+      <article class="rv" id="p-worldcup">
+        <a class="shot" href="https://zollner-2026-vb.vtamasgabor.workers.dev" target="_blank" rel="noopener" aria-label="Open the World Cup tipping game dashboard (opens in a new tab)">
+          <span class="frame"><img src="v2/worldcup.webp" width="2880" height="1800" alt="World Cup tipping game dashboard: points race of all players over 104 matches, the leader highlighted" loading="lazy" decoding="async" /></span>
         </a>
-        <div>
-          <div class="p-head"><span class="n">04</span><span class="label">Statistical modelling · Visualisation</span></div>
-          <h4>World Cup Tipping Game</h4>
+        <div class="text">
+          <h3 class="p-title">World Cup Tipping Game</h3>
+          <p class="p-cat small">Statistical modelling · Visualisation</p>
           <dl class="facts">
             <div><dt>Goal</dt><dd>Make an office World Cup tipping game easier to follow.</dd></div>
             <div><dt>Built</dt><dd>Live leaderboard, animated points race and Monte Carlo odds for 63 players.</dd></div>
           </dl>
-          <a class="go" href="https://zollner-2026-vb.vtamasgabor.workers.dev" target="_blank" rel="noopener">Open the dashboard <span class="arr">↗</span></a>
-        </div>
-      </article>
-
-      <article class="proj rv" id="p-holdudvar">
-        <a class="shot" href="holdudvar.html" aria-label="Open Holdudvar Vendégház Analytics">
-          <img src="v2/holdudvar.webp" width="1440" height="900" alt="Holdudvar Vendégház Analytics: season filters, KPI cards and seasonal demand chart" loading="lazy" />
-        </a>
-        <div>
-          <div class="p-head"><span class="n">05</span><span class="label">Hospitality · Business intelligence</span></div>
-          <h4>Holdudvar Vendégház Analytics</h4>
-          <dl class="facts">
-            <div><dt>Goal</dt><dd>Understand demand at our family guesthouse.</dd></div>
-            <div><dt>Built</dt><dd>Six seasons of booking data: seasonality, channels and guest profile.</dd></div>
-          </dl>
-          <a class="go" href="holdudvar.html">Open the dashboard <span class="arr">→</span></a>
+          <p class="p-link"><a class="link" href="https://zollner-2026-vb.vtamasgabor.workers.dev" target="_blank" rel="noopener"><span class="lt">Open the dashboard</span><span class="arr ext" aria-hidden="true">↗</span></a></p>
         </div>
       </article>
     </div>
@@ -415,60 +442,68 @@
 
 <section id="about">
   <div class="wrap">
-    <div class="sec-head solo rv">
-      <div>
-        <p class="label">About</p>
-        <h2>From the shop floor to business problems</h2>
-      </div>
+    <div class="grid sec-head rv">
+      <h2>From the shop floor to business problems</h2>
     </div>
+
     <div class="about-grid">
       <div class="story rv">
-        <p>Four years as a process engineer taught me to map a process, measure it, then change it.</p>
+        <p>Four years as a process engineer taught me to map a process, measure it, then change it. At Samsung SDI and Zollner Elektronik I also learned to deliver in large international manufacturing organisations, at the pace production demands.</p>
         <p>Since 2020 I have also run our family guesthouse&rsquo;s bookings, data, finances and back office, and built its booking CRM. Now I&rsquo;m looking for a role where I can put this experience to work in business and process analysis.</p>
       </div>
-      <div class="tl rv">
-        <span class="label">Experience</span>
-        <div class="tl-row"><div class="when">2020–now</div><div><div class="role">Operations &amp; Business Management</div><div class="org">Family-run guesthouse</div></div></div>
-        <div class="tl-row"><div class="when">2025–2026</div><div><div class="role">Process Engineer</div><div class="org">Zollner Elektronik</div></div></div>
-        <div class="tl-row"><div class="when">2021–2024</div><div><div class="role">Process Engineer</div><div class="org">Samsung SDI Hungary</div></div></div>
-        <div class="tl-row"><div class="when">2017–2021</div><div><div class="role">BSc in Engineering Management</div><div class="org">Óbuda University</div></div></div>
+      <div class="exp rv">
+        <h3>Experience</h3>
+        <ul class="tl">
+          <li><span class="when">2020–now</span><span><span class="what">Operations &amp; Business Management</span><span class="where">Family-run guesthouse</span></span></li>
+          <li><span class="when">2025–2026</span><span><span class="what">Process Engineer</span><span class="where">Zollner Elektronik</span></span></li>
+          <li><span class="when">2021–2024</span><span><span class="what">Process Engineer</span><span class="where">Samsung SDI Hungary</span></span></li>
+          <li><span class="when">2017–2021</span><span><span class="what">BSc in Engineering Management</span><span class="where">Óbuda University</span></span></li>
+        </ul>
       </div>
     </div>
-    <div class="sk rv">
-      <p class="label sk-l">Skills</p>
-      <div class="sk-g"><h3>Business analysis</h3><div class="skills"><span>Process mapping</span><span>Requirements gathering</span><span>Documentation</span></div></div>
-      <div class="sk-g"><h3>Data &amp; reporting</h3><div class="skills"><span>Excel (automation, reporting)</span><span>Data analysis</span><span>KPI reporting</span><span>Dashboards</span></div></div>
-      <div class="sk-g"><h3>Process improvement</h3><div class="skills"><span>Root cause analysis</span><span>8D</span><span>FMEA</span><span>Lean</span><span>Six Sigma (Green Belt training)</span><span>Continuous improvement</span></div></div>
-      <p class="tools"><span class="label">Tools</span>SAP user (MM, PP) · Claude Code · Copilot Studio</p>
+
+    <div class="skl rv">
+      <h3>Skills</h3>
+      <div class="sk">
+        <div><h4>Business analysis</h4><ul class="pills"><li>Process mapping</li><li>Requirements gathering</li><li>Documentation</li></ul></div>
+        <div><h4>Data &amp; reporting</h4><ul class="pills"><li>Excel (automation, reporting)</li><li>Data analysis</li><li>KPI reporting</li><li>Dashboards</li></ul></div>
+        <div><h4>Process improvement</h4><ul class="pills"><li>Root cause analysis</li><li>8D</li><li>FMEA</li><li>Lean</li><li>Six Sigma (Green Belt)</li><li>Continuous improvement</li></ul></div>
+      </div>
+      <div class="tools"><h4>Tools</h4><span>SAP user (MM, PP)</span><span>Claude Code</span><span>Copilot Studio</span></div>
     </div>
   </div>
 </section>
 
 <section id="contact" class="contact">
   <div class="wrap">
-    <p class="label rv">Contact</p>
-    <h2 class="rv">Let&rsquo;s talk.</h2>
-    <p class="sub rv">Open to business and process analyst roles — and to conversations about websites and digital tools.</p>
-    <div class="c-links rv">
-      <a href="mailto:vtamasgabor@gmail.com"><span class="label">Email</span><span class="v"><span class="nowrap">vtamasgabor@gmail.com</span><span class="arr">↗</span></span></a>
-      <a href="https://www.linkedin.com/in/vargatamasgabor/" target="_blank" rel="noopener"><span class="label">LinkedIn</span><span class="v"><span class="nowrap">in/vargatamasgabor</span><span class="arr">↗</span></span></a>
+    <div class="grid sec-head rv">
+      <h2>Let&rsquo;s talk.</h2>
+    </div>
+    <div class="grid rv">
+      <p class="lead">Open to business and process analyst roles, and to conversations about websites and digital tools.</p>
+      <div class="c-links">
+        <a href="mailto:vtamasgabor@gmail.com"><span class="small">Email</span><span class="v"><span class="nowrap">vtamasgabor@gmail.com</span><span class="arr" aria-hidden="true">↗</span></span></a>
+        <a href="https://www.linkedin.com/in/vargatamasgabor/" target="_blank" rel="noopener"><span class="small">LinkedIn</span><span class="v"><span class="nowrap">in/vargatamasgabor</span><span class="arr" aria-hidden="true">↗</span></span></a>
+      </div>
     </div>
   </div>
 </section>
 </main>
 
 <footer>
-  <div class="wrap"><span>© 2026 Tamás Gábor Varga</span><a href="#top">Back to top ↑</a></div>
+  <div class="wrap small">
+    <span>© 2026 Tamás Gábor Varga</span>
+    <nav aria-label="Footer"><a href="#top">Back to top ↑</a></nav>
+  </div>
 </footer>
 
 <script>
   (function () {
-    var THEME_COLORS = { light: '#f5f4f0', dark: '#111112' };
-    var root = document.documentElement;
-    var meta = document.getElementById('themeColorMeta');
-    function apply(theme) { root.setAttribute('data-theme', theme); if (meta) meta.setAttribute('content', THEME_COLORS[theme]); }
+    var COLORS = { light: '#F5F3EE', dark: '#121312' };
+    var root = document.documentElement, meta = document.getElementById('themeColorMeta'), btn = document.getElementById('themeToggle');
+    function apply(t) { root.setAttribute('data-theme', t); if (meta) meta.setAttribute('content', COLORS[t]); btn.setAttribute('aria-pressed', t === 'dark' ? 'true' : 'false'); }
     apply(root.getAttribute('data-theme') || 'light');
-    document.getElementById('themeToggle').addEventListener('click', function () {
+    btn.addEventListener('click', function () {
       var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       try { localStorage.setItem('theme', next); } catch (e) {}
       apply(next);
@@ -476,17 +511,15 @@
   })();
 
   (function () {
-    // Finom megjelenés görgetéskor; mozgáscsökkentésnél a CSS kikapcsolja
     if (!('IntersectionObserver' in window)) return;
     document.documentElement.classList.add('js');
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
     document.querySelectorAll('.rv').forEach(function (el) { io.observe(el); });
   })();
 
   (function () {
-    // Aktív menüpont: az a szekció, amelyik a képernyő felső harmadában van
     var links = Array.prototype.slice.call(document.querySelectorAll('.nav-r a[href^="#"]'));
     var secs = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
     function spy() {
