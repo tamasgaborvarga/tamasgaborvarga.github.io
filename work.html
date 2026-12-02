@@ -5,7 +5,7 @@
   (function () {
     try {
       var saved = localStorage.getItem('theme');
-      var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      var theme = saved || 'light'; // alapból világos (user kérése, 2026-12-02); sötét csak a kapcsolóval
       document.documentElement.setAttribute('data-theme', theme);
     } catch (e) {}
   })();
@@ -26,6 +26,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700&display=swap" rel="stylesheet" />
 <style>
+  :root { color-scheme: light; }
+  :root[data-theme="dark"] { color-scheme: dark; }
   /* 2026-12-02: a főoldal (index.html) arculatához igazítva — törtfehér, monokróm, Inter Tight címek */
   :root {
     --bg: #f5f4f0; --surface: #fbfaf7; --ink: #17171a; --ink-2: #3a3a3e; --muted: #6c6b68;
@@ -36,12 +38,6 @@
   :root[data-theme="dark"] {
     --bg: #111112; --surface: #18181a; --ink: #f1efe9; --ink-2: #d6d3cb; --muted: #9b998f;
     --line: #2a2a2d; --line-2: #3a3a3e; --shadow: rgba(0, 0, 0, 0.45);
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #111112; --surface: #18181a; --ink: #f1efe9; --ink-2: #d6d3cb; --muted: #9b998f;
-      --line: #2a2a2d; --line-2: #3a3a3e; --shadow: rgba(0, 0, 0, 0.45);
-    }
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
