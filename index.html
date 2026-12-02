@@ -136,9 +136,9 @@
   .btn:hover .arr { transform: translateY(2px); }
 
   .hero-index { border-top: 1px solid var(--ink); }
-  /* desktopon a hero kitölti az első képernyőt; a két blokk alja (gombok / lista utolsó sora) egy vonalban, a pár függőlegesen középen */
-  @media (min-width: 961px) and (min-height: 620px) {
-    .hero { display: flex; align-items: center; min-height: calc(100svh - 64px); padding: 48px 0 56px; }
+  /* desktopon kompakt hero: a két blokk alja egy vonalban, az első képernyőn már látszik a Work szekció eleje */
+  @media (min-width: 961px) {
+    .hero { padding: clamp(64px, 6vw, 88px) 0 clamp(56px, 5vw, 72px); }
     .hero-grid { width: 100%; align-items: end; grid-template-columns: minmax(0, 1fr) 320px; column-gap: clamp(64px, 7vw, 120px); }
   }
   @media (max-width: 600px) { .hero-index { display: none; } }
@@ -153,7 +153,7 @@
   .hero-index a:hover { padding-left: 6px; }
 
   /* SECTIONS */
-  section { padding: clamp(64px, 8vw, 104px) 0; border-bottom: 1px solid var(--line); scroll-margin-top: 64px; }
+  section { padding: clamp(56px, 6.5vw, 88px) 0; border-bottom: 1px solid var(--line); scroll-margin-top: 64px; }
   .sec-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: end; margin-bottom: clamp(36px, 4.5vw, 56px); }
   @media (max-width: 860px) { .sec-head { grid-template-columns: 1fr; gap: 18px; } }
   .sec-head h2 { font-size: clamp(36px, 5.4vw, 68px); margin-top: 14px; }
