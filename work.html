@@ -15,7 +15,7 @@
 <title>Website Concepts — Tamás Gábor Varga</title>
 <meta name="description" content="Website redesign concepts for Hungarian businesses — what each site looked like before, and what I built from it." />
 <meta name="color-scheme" content="light dark" />
-<meta name="theme-color" content="#f7f8fa" id="themeColorMeta" />
+<meta name="theme-color" content="#f5f4f0" id="themeColorMeta" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Website Concepts — Tamás Gábor Varga" />
 <meta property="og:description" content="Website redesign concepts for Hungarian businesses — from the existing site to a new one." />
@@ -24,162 +24,107 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='7'%20fill='%2316181d'/%3E%3Ctext%20x='16'%20y='22'%20font-family='Arial,sans-serif'%20font-size='13'%20font-weight='700'%20fill='white'%20text-anchor='middle'%3ETGV%3C/text%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700&display=swap" rel="stylesheet" />
 <style>
+  /* 2026-12-02: a főoldal (index.html) arculatához igazítva — törtfehér, monokróm, Inter Tight címek */
   :root {
-    --bg: #f7f8fa;
-    --bg-soft: #ffffff;
-    --card: #ffffff;
-    --border: #e3e7ee;
-    --text: #1c1915;
-    --muted: #646874;
-    --accent: #1c1915;
-    --accent-soft: rgba(28, 25, 21, 0.05);
-    --accent-text: #ffffff;
-    --primary-hover: #38342d;
-    --nav-bg: rgba(247, 248, 250, 0.85);
-    --shadow: rgba(26, 34, 51, 0.08);
-    --c-web: #0f766e;
-    --max: 980px;
+    --bg: #f5f4f0; --surface: #fbfaf7; --ink: #17171a; --ink-2: #3a3a3e; --muted: #6c6b68;
+    --line: #dedcd5; --line-2: #cbc8bf; --shadow: rgba(40, 34, 24, 0.10);
+    --max: 1200px; --gut: clamp(20px, 4vw, 48px);
+    --display: 'Inter Tight', 'Inter', system-ui, sans-serif;
   }
-
   :root[data-theme="dark"] {
-    --bg: #101216;
-    --bg-soft: #16181d;
-    --card: #16181d;
-    --border: #2b2e36;
-    --text: #f2f0ea;
-    --muted: #9a9ea8;
-    --accent: #f2f0ea;
-    --accent-soft: rgba(242, 240, 234, 0.08);
-    --accent-text: #1c1915;
-    --primary-hover: #dbd7ce;
-    --nav-bg: rgba(16, 18, 22, 0.85);
-    --shadow: rgba(0, 0, 0, 0.4);
-    --c-web: #34c3b5;
+    --bg: #111112; --surface: #18181a; --ink: #f1efe9; --ink-2: #d6d3cb; --muted: #9b998f;
+    --line: #2a2a2d; --line-2: #3a3a3e; --shadow: rgba(0, 0, 0, 0.45);
   }
-
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --bg: #101216;
-      --bg-soft: #16181d;
-      --card: #16181d;
-      --border: #2b2e36;
-      --text: #f2f3f5;
-      --muted: #9a9ea8;
-      --accent: #f2f3f5;
-      --accent-soft: rgba(242, 243, 245, 0.08);
-      --accent-text: #16181d;
-      --primary-hover: #d8dadd;
-      --nav-bg: rgba(16, 18, 22, 0.85);
-      --shadow: rgba(0, 0, 0, 0.4);
-      --c-web: #34c3b5;
+      --bg: #111112; --surface: #18181a; --ink: #f1efe9; --ink-2: #d6d3cb; --muted: #9b998f;
+      --line: #2a2a2d; --line-2: #3a3a3e; --shadow: rgba(0, 0, 0, 0.45);
     }
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body {
-    font-family: 'Inter', system-ui, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.65;
-    -webkit-font-smoothing: antialiased;
-    transition: background .3s ease, color .3s ease;
-  }
-  h1, h2, h3 { font-family: 'Space Grotesk', 'Inter', sans-serif; line-height: 1.2; }
-  h2 { font-size: 28px; letter-spacing: -0.015em; }
+  html { scroll-behavior: smooth; font-synthesis: none; }
+  body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; -webkit-font-smoothing: antialiased; }
   a { color: inherit; text-decoration: none; }
   img { display: block; max-width: 100%; height: auto; }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
-
-  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+  h1, h2, h3 { font-family: var(--display); font-weight: 600; letter-spacing: -0.025em; line-height: 1.05; text-wrap: balance; }
+  p, li, figcaption { text-wrap: pretty; }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 3px; }
+  .skip { position: absolute; left: 16px; top: -60px; z-index: 100; padding: 10px 16px; border-radius: 999px; background: var(--ink); color: var(--bg); font-size: 14px; font-weight: 600; }
+  .skip:focus { top: 12px; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gut); }
+  .label { font-family: var(--display); font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
   /* NAV */
-  nav {
-    position: sticky; top: 0; z-index: 50;
-    background: var(--nav-bg);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border);
-  }
-  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 62px; }
-  nav .brand { font-family: 'Space Grotesk'; font-weight: 600; font-size: 15px; letter-spacing: 0.01em; }
-  .nav-right { display: flex; align-items: center; }
-  .back { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 14px; font-weight: 500; transition: color .2s; }
-  .back:hover { color: var(--text); }
-  .theme-toggle {
-    flex: none;
-    display: inline-flex; align-items: center; justify-content: center;
-    width: 34px; height: 34px; margin-left: 20px;
-    border: none; background: none; color: var(--muted);
-    transition: color .2s;
-  }
-  .theme-toggle:hover { color: var(--text); }
-  .theme-toggle svg { width: 19px; height: 19px; }
+  nav { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { font-family: var(--display); font-weight: 700; font-size: 18px; letter-spacing: -0.02em; }
+  .nav-r { display: flex; align-items: center; gap: 20px; }
+  .back { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 14px; font-weight: 500; color: var(--muted); transition: color .2s; white-space: nowrap; }
+  .back:hover { color: var(--ink); }
+  @media (max-width: 420px) { .back .long { display: none; } }
+  .theme-toggle { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-right: -10px; border: 0; background: none; color: var(--muted); cursor: pointer; }
+  .theme-toggle:hover { color: var(--ink); }
+  .theme-toggle svg { width: 18px; height: 18px; }
   .theme-toggle .i-sun { display: none; }
   :root[data-theme="dark"] .theme-toggle .i-sun { display: block; }
   :root[data-theme="dark"] .theme-toggle .i-moon { display: none; }
 
   /* INTRO */
-  .intro { padding: 96px 0 72px; border-bottom: 1px solid var(--border); }
-  .eyebrow {
-    font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase;
-    color: var(--accent); font-weight: 600; margin-bottom: 18px;
-  }
-  .intro h1 { font-size: clamp(32px, 5vw, 46px); font-weight: 700; letter-spacing: -0.02em; max-width: 16ch; }
-  .lead-para { color: var(--muted); font-size: 17px; max-width: 640px; margin-top: 20px; }
-  .index { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
-  .index a {
-    font-size: 14px; font-weight: 500;
-    padding: 9px 16px; border-radius: 999px;
-    background: var(--accent-soft); border: 1px solid var(--border);
-    transition: border-color .2s;
-  }
-  .index a:hover { border-color: var(--accent); }
+  .intro { padding: clamp(72px, 11vw, 140px) 0 clamp(64px, 8vw, 100px); border-bottom: 1px solid var(--line); }
+  .intro-grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 64px; align-items: end; }
+  @media (max-width: 960px) { .intro-grid { grid-template-columns: 1fr; gap: 48px; } }
+  .intro h1 { font-size: clamp(40px, 6.4vw, 88px); letter-spacing: -0.028em; line-height: 1; margin-top: 26px; max-width: 13ch; }
+  .lead-para { font-size: clamp(17px, 1.6vw, 20px); color: var(--ink-2); max-width: 56ch; margin-top: 30px; line-height: 1.55; }
+  .index { border-top: 1px solid var(--ink); }
+  .index .label { display: block; padding: 14px 0 6px; }
+  .index a { display: grid; grid-template-columns: 34px 1fr auto; gap: 8px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 15px; font-weight: 500; transition: padding .25s; }
+  .index a span:first-child { font-family: var(--display); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .index a span:last-child { color: var(--muted); font-size: 13px; }
+  .index a:hover { padding-left: 6px; }
 
   /* CASE */
-  .case { padding: 84px 0; border-bottom: 1px solid var(--border); scroll-margin-top: 62px; }
+  .case { padding: clamp(80px, 10vw, 130px) 0; border-bottom: 1px solid var(--line); scroll-margin-top: 64px; }
   .case:last-of-type { border-bottom: none; }
-  .cat {
-    display: inline-flex; align-items: center; gap: 7px;
-    font-family: 'Space Grotesk'; font-size: 11px; font-weight: 600;
-    letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted);
-  }
-  .cat::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--c-web); }
-  .case h2 { margin-top: 10px; }
-  .case .where { color: var(--muted); font-size: 15px; margin-top: 6px; }
+  .case-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: end; }
+  @media (max-width: 860px) { .case-head { grid-template-columns: 1fr; gap: 14px; } }
+  .cat { display: flex; align-items: baseline; gap: 14px; }
+  .cat .n { font-family: var(--display); font-size: 13px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .case h2 { font-size: clamp(36px, 5.4vw, 68px); margin-top: 14px; }
+  .case .where { color: var(--ink-2); font-size: 17px; max-width: 46ch; }
 
-  .shots { display: grid; gap: 22px; margin-top: 30px; }
+  .shots { display: grid; gap: clamp(24px, 3vw, 40px); margin-top: clamp(40px, 5vw, 64px); }
   .duo { margin: 0 -2%; }
   .duo-d { display: none; }
   :root[data-theme="dark"] .duo-l { display: none; }
   :root[data-theme="dark"] .duo-d { display: block; }
-  .shot {
-    border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
-    background: var(--card); box-shadow: 0 12px 30px var(--shadow);
-  }
+  .shot { border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: var(--surface); box-shadow: 0 18px 40px -18px var(--shadow); }
+  :root[data-theme="dark"] .shot img { filter: brightness(.88) contrast(1.04); }
 
-  .logos { display: grid; grid-template-columns: 1fr 1.3fr; gap: 14px; margin-top: 22px; }
-  @media (max-width: 700px) { .logos { grid-template-columns: 1fr; } }
-  .logo-card { display: flex; flex-direction: column; gap: 10px; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 12px; }
-  .logo-stage { display: grid; place-items: center; border-radius: 9px; padding: 30px 22px; min-height: 150px; }
-  .logo-stage.dark { background: #22262c; flex: 1; }
-  .logo-stage.light { background: #f3f3f1; border: 1px solid #e3e3df; min-height: 110px; padding: 20px; }
+  .logos { display: grid; grid-template-columns: 1fr 1.3fr; gap: 16px; margin-top: clamp(24px, 3vw, 40px); }
+  @media (max-width: 760px) { .logos { grid-template-columns: 1fr; } }
+  .logo-card { display: flex; flex-direction: column; gap: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 12px; }
+  .logo-stage { display: grid; place-items: center; border-radius: 4px; padding: 30px 22px; min-height: 150px; }
+  .logo-stage.dark { background: #222326; flex: 1; }
+  .logo-stage.light { background: #f3f2ee; border: 1px solid #e3e1da; min-height: 110px; padding: 20px; }
   .logo-old { width: min(100%, 300px); }
   .logo-new { width: min(100%, 360px); }
   .logo-sym { width: 64px; }
   .logo-stk { width: min(100%, 150px); }
   .logo-row { display: grid; grid-template-columns: 1fr 1.6fr; gap: 10px; }
-  .logo-card figcaption, .scene figcaption { font-size: 13px; line-height: 1.55; color: var(--muted); padding: 2px 4px 4px; }
-  .logo-card b, .scene figcaption b { display: block; color: var(--text); font-weight: 600; margin-bottom: 2px; }
-
-  .metals { list-style: none; display: flex; flex-direction: column; border-top: 1px solid var(--border); margin: 0 4px; }
-  .metals li { display: grid; grid-template-columns: 14px 28px 1fr auto; align-items: center; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
-  .metals .sw { width: 14px; height: 14px; border-radius: 4px; box-shadow: inset 0 0 0 1px rgba(127,127,127,.35); }
-  .metals b { font-family: 'Space Grotesk'; font-weight: 700; }
+  .logo-card figcaption, .scene figcaption { font-size: 14px; line-height: 1.55; color: var(--muted); padding: 2px 4px 4px; }
+  .logo-card b, .scene figcaption b { display: block; color: var(--ink); font-weight: 600; margin-bottom: 2px; }
+  .metals { list-style: none; display: flex; flex-direction: column; border-top: 1px solid var(--line); margin: 0 4px; }
+  .metals li { display: grid; grid-template-columns: 14px 28px 1fr auto; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+  .metals .sw { width: 14px; height: 14px; border-radius: 3px; box-shadow: inset 0 0 0 1px rgba(127,127,127,.35); }
+  .metals b { font-family: var(--display); font-weight: 700; }
   .metals span:not(.sw) { color: var(--muted); }
   .metals em { font-style: normal; font-variant-numeric: tabular-nums; color: var(--muted); }
-  .logo-note { font-size: 12px; color: var(--muted); padding: 2px 4px 4px; }
+  .logo-note { font-size: 12.5px; color: var(--muted); padding: 2px 4px 4px; }
+
   .scene { margin: 0 -2%; }
   .sc-box { position: relative; overflow: hidden; }
   .sc-in { position: absolute; top: 0; left: 0; transform-origin: 0 0; transform: scale(var(--s, 0.5)); }
@@ -191,61 +136,51 @@
   .sc-scr iframe { border: 0; color-scheme: light dark; pointer-events: none; }
   /* kézben tartott iPhone a MacBook alatt (ALCUFER): a kar jobbra fut ki, ezért jobbra zárt */
   .duo.hand { width: 68%; margin: -2% -2% 0 auto; }
+  .scene figcaption { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; margin: 14px 2% 0; }
   @media (max-width: 700px) {
-    .duo, .scene { margin-left: -24px; margin-right: -24px; }
-    .duo.hand { width: auto; margin: 6px -24px 0 0; }
-    .scene figcaption { padding-left: 24px; padding-right: 24px; }
+    .duo, .scene { margin-left: calc(-1 * var(--gut)); margin-right: calc(-1 * var(--gut)); }
+    .duo.hand { width: auto; margin: 6px calc(-1 * var(--gut)) 0 0; }
+    .scene figcaption { margin: 14px var(--gut) 0; }
   }
-  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .scene figcaption { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; margin-top: 12px; }
-  .intro-btn {
-    flex: none; font: 600 13px/1 'Inter', sans-serif; color: var(--text);
-    padding: 9px 16px; border-radius: 999px; border: 1px solid var(--border); background: var(--card); cursor: pointer;
-    transition: border-color .2s;
-  }
-  .intro-btn:hover { border-color: var(--accent); }
+  .intro-btn { flex: none; font: 600 13px/1 'Inter', sans-serif; color: var(--ink); min-height: 40px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--line-2); background: none; cursor: pointer; transition: border-color .2s; }
+  .intro-btn:hover { border-color: var(--ink); }
 
-  .story { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 30px; }
-  @media (max-width: 700px) { .story { grid-template-columns: 1fr; } }
-  .story > div { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px 22px; }
-  .story h3 {
-    font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted);
-    font-weight: 600; margin-bottom: 10px;
-  }
-  .story ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
-  .story li { position: relative; padding-left: 16px; font-size: 14px; line-height: 1.55; }
-  .story li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 6px; height: 1px; background: var(--muted); }
+  /* előtte / utána */
+  .story { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 4vw, 56px); margin-top: clamp(48px, 6vw, 72px); }
+  @media (max-width: 760px) { .story { grid-template-columns: 1fr; } }
+  .story > div { border-top: 1px solid var(--ink); }
+  .story h3 { font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); padding: 14px 0 4px; }
+  .story ul { list-style: none; }
+  .story li { padding: 13px 0; border-bottom: 1px solid var(--line); font-size: 15px; line-height: 1.55; color: var(--ink-2); }
 
-  .case-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-top: 24px; }
+  .case-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; margin-top: 32px; }
   .meta { display: flex; flex-wrap: wrap; gap: 6px; }
-  .meta span { font-size: 12px; color: var(--muted); border: 1px solid var(--border); padding: 3px 10px; border-radius: 999px; }
-  .btn {
-    display: inline-flex; align-items: center; gap: 8px;
-    padding: 11px 20px; border-radius: 999px; font-size: 14px; font-weight: 600;
-    background: var(--accent); border: 1px solid var(--accent); color: var(--accent-text);
-    transition: background .2s, transform .2s;
-  }
-  .btn:hover { background: var(--primary-hover); transform: translateY(-1px); }
+  .meta span { font-size: 12.5px; color: var(--muted); border: 1px solid var(--line-2); border-radius: 999px; padding: 4px 11px; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border-radius: 999px; font-size: 15px; font-weight: 600; background: var(--ink); color: var(--bg); border: 1px solid var(--ink); transition: background .2s; }
+  .btn:hover { background: var(--ink-2); }
+  .btn .arr { transition: transform .2s; }
+  .btn:hover .arr { transform: translate(2px, -2px); }
+  .note { color: var(--muted); font-size: 13px; margin-top: 40px; }
 
-  .note { color: var(--muted); font-size: 13px; margin-top: 14px; }
-
-  footer { padding: 40px 0; text-align: center; color: var(--muted); font-size: 13px; border-top: 1px solid var(--border); }
+  footer { padding: 36px 0 44px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     * { transition: none !important; animation: none !important; }
-    .btn:hover { transform: none; }
   }
 </style>
 </head>
 <body>
 
+<a class="skip" href="#main">Skip to content</a>
+
 <nav>
   <div class="wrap">
-    <a class="brand" href="index.html">Tamás Gábor Varga</a>
-    <div class="nav-right">
-      <a class="back" href="index.html#projects">← Back to portfolio</a>
-      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">
+    <a class="brand" href="index.html" aria-label="Tamás Gábor Varga — home">TGV.</a>
+    <div class="nav-r">
+      <a class="back" href="index.html#work">← Back<span class="long"> to all work</span></a>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Dark mode" aria-pressed="false">
         <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
       </button>
@@ -254,30 +189,37 @@
 </nav>
 
 <header class="intro">
-  <div class="wrap">
-    <p class="eyebrow">Website concepts</p>
+  <div class="wrap intro-grid">
+   <div>
+    <p class="label">Case studies · Website concepts</p>
     <h1>From an existing site to a new one</h1>
     <p class="lead-para">
       New website concepts for Hungarian businesses. Each one starts from the company&rsquo;s
       current site: I collect its real content, photos and prices, measure where the site
       falls short, then rebuild it from that material — nothing invented.
     </p>
+   </div>
     <div class="index">
-      <a href="#kertvellesy">Kertvéllesy Architects</a>
-      <a href="#alcufer">ALCUFER</a>
-      <a href="#jozsa">Józsa Kft.</a>
+      <span class="label">In this page</span>
+      <a href="#kertvellesy"><span>01</span><span>Kertvéllesy Architects</span><span>Pécs</span></a>
+      <a href="#alcufer"><span>02</span><span>ALCUFER</span><span>Győr</span></a>
+      <a href="#jozsa"><span>03</span><span>Józsa Kft.</span><span>Tiszafüred</span></a>
     </div>
   </div>
 </header>
 
-<main>
+<main id="main">
 
   <!-- KERTVÉLLESY -->
   <section class="case" id="kertvellesy">
     <div class="wrap">
-      <span class="cat">Website concept · 2026</span>
-      <h2>New website concept for Kertvéllesy Architects</h2>
-      <p class="where">Architecture studio · Pécs</p>
+      <div class="case-head">
+        <div>
+          <div class="cat"><span class="n">01</span><span class="label">Website concept · 2026</span></div>
+          <h2>Kertvéllesy Architects</h2>
+        </div>
+        <p class="where">Architecture studio · Pécs</p>
+      </div>
 
       <div class="shots">
         <figure class="duo">
@@ -309,7 +251,7 @@
 
       <div class="case-foot">
         <div class="meta"><span>Python build</span><span>Static HTML</span><span>Content migration</span><span>Responsive images</span></div>
-        <a class="btn" href="https://tamasgaborvarga.github.io/kertvellesy-eoeon7gd/" target="_blank" rel="noopener">View live concept →</a>
+        <a class="btn" href="https://tamasgaborvarga.github.io/kertvellesy-eoeon7gd/" target="_blank" rel="noopener">View live concept <span class="arr">↗</span></a>
       </div>
     </div>
   </section>
@@ -317,9 +259,13 @@
   <!-- ALCUFER -->
   <section class="case" id="alcufer">
     <div class="wrap">
-      <span class="cat">Identity &amp; website concept · 2026</span>
-      <h2>New website concept for ALCUFER</h2>
-      <p class="where">Industrial waste &amp; metal recycling · Győr · 20 sites</p>
+      <div class="case-head">
+        <div>
+          <div class="cat"><span class="n">02</span><span class="label">Identity &amp; website concept · 2026</span></div>
+          <h2>ALCUFER</h2>
+        </div>
+        <p class="where">Industrial waste &amp; metal recycling · Győr · 20 sites</p>
+      </div>
 
       <div class="shots">
         <figure class="duo">
@@ -376,7 +322,7 @@
 
       <div class="case-foot">
         <div class="meta"><span>Next.js</span><span>Tailwind CSS</span><span>Brand identity</span><span>Technical SEO</span></div>
-        <a class="btn" href="https://tamasgaborvarga.github.io/alcufer-b2-zezl2s5a/" target="_blank" rel="noopener">View live concept →</a>
+        <a class="btn" href="https://tamasgaborvarga.github.io/alcufer-b2-zezl2s5a/" target="_blank" rel="noopener">View live concept <span class="arr">↗</span></a>
       </div>
     </div>
   </section>
@@ -384,9 +330,13 @@
   <!-- JÓZSA -->
   <section class="case" id="jozsa">
     <div class="wrap">
-      <span class="cat">Website concept · 2026</span>
-      <h2>New website concept for Józsa Kft.</h2>
-      <p class="where">Ready-mix concrete &amp; building supply store · Tiszafüred</p>
+      <div class="case-head">
+        <div>
+          <div class="cat"><span class="n">03</span><span class="label">Website concept · 2026</span></div>
+          <h2>Józsa Kft.</h2>
+        </div>
+        <p class="where">Ready-mix concrete &amp; building supply store · Tiszafüred</p>
+      </div>
 
       <div class="shots">
         <figure class="scene" id="jxScene">
@@ -435,7 +385,7 @@
 
       <div class="case-foot">
         <div class="meta"><span>Static HTML</span><span>Vanilla JS</span><span>Calculator UX</span><span>Accessibility</span></div>
-        <a class="btn" href="https://tamasgaborvarga.github.io/jozsa-68mib/" target="_blank" rel="noopener">View live concept →</a>
+        <a class="btn" href="https://tamasgaborvarga.github.io/jozsa-68mib/" target="_blank" rel="noopener">View live concept <span class="arr">↗</span></a>
       </div>
       <p class="note">These are self-initiated concepts and were not commissioned. The companies&rsquo; own websites are unchanged.</p>
     </div>
@@ -444,18 +394,19 @@
 </main>
 
 <footer>
-  <div class="wrap">© 2026 Tamás Gábor Varga</div>
+  <div class="wrap"><span>© 2026 Tamás Gábor Varga</span><a href="index.html#work">← All work</a></div>
 </footer>
 
 <script>
   (function () {
-    var THEME_COLORS = { light: '#f7f8fa', dark: '#101216' };
+    var THEME_COLORS = { light: '#f5f4f0', dark: '#111112' };
     var root = document.documentElement;
     var toggle = document.getElementById('themeToggle');
     var meta = document.getElementById('themeColorMeta');
     function apply(theme) {
       root.setAttribute('data-theme', theme);
       if (meta) meta.setAttribute('content', THEME_COLORS[theme]);
+      toggle.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
     }
     apply(root.getAttribute('data-theme') || 'light');
     toggle.addEventListener('click', function () {
@@ -474,7 +425,9 @@
     var desk = document.getElementById('jxIntroD');
     var btn = document.getElementById('jxToggle');
     if (!desk || !btn) return;
-    var PERIOD = 6500, timer = null, visible = false, paused = false;
+    var PERIOD = 6500, timer = null, visible = false;
+    var paused = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+    if (paused) { btn.textContent = 'Play'; btn.setAttribute('aria-pressed', 'true'); }
     function fit() {
       boxes.forEach(function (b) { b.in.style.setProperty('--s', b.box.clientWidth / b.w); });
     }
