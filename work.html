@@ -426,8 +426,8 @@
     var btn = document.getElementById('jxToggle');
     if (!desk || !btn) return;
     var PERIOD = 6500, timer = null, visible = false;
-    var paused = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
-    if (paused) { btn.textContent = 'Play'; btn.setAttribute('aria-pressed', 'true'); }
+    // A logó-intro maga a bemutatott munka, ezért csökkentett mozgásnál is indul (user kérése, 2026-12-02); a Pause gomb megállítja
+    var paused = false;
     function fit() {
       boxes.forEach(function (b) { b.in.style.setProperty('--s', b.box.clientWidth / b.w); });
     }
