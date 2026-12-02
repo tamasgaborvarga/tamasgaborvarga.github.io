@@ -130,6 +130,12 @@
   .btn:hover .arr { transform: translateY(2px); }
 
   .hero-index { border-top: 1px solid var(--ink); }
+  /* desktopon a hero kitölti az első képernyőt: a név középen, a projektlista lent */
+  @media (min-width: 961px) and (min-height: 620px) {
+    .hero { padding: 40px 0 48px; }
+    .hero-grid { min-height: calc(100svh - 64px - 88px); align-items: center; }
+    .hero-index { align-self: end; }
+  }
   @media (max-width: 600px) { .hero-index { display: none; } }
   .hero-index .label { display: block; padding: 14px 0 6px; }
   .hero-index a {
