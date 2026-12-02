@@ -110,7 +110,8 @@
   .theme-toggle .i-sun { display: none; }
   :root[data-theme="dark"] .theme-toggle .i-sun { display: block; }
   :root[data-theme="dark"] .theme-toggle .i-moon { display: none; }
-  @media (max-width: 560px) { .nav-r { gap: 18px; } .nav-r a.hide-s { display: none; } }
+  @media (max-width: 560px) { .nav-r { gap: 16px; } .theme-toggle { margin-right: -8px; } }
+  @media (max-width: 340px) { .nav-r { gap: 12px; } .nav-r a { font-size: 13px; } }
 
   /* HERO */
   .hero { padding: clamp(56px, 9vw, 120px) 0 clamp(56px, 7vw, 96px); border-bottom: 1px solid var(--line); }
@@ -277,7 +278,7 @@
     <div class="nav-r">
       <a href="#work">Work</a>
       <a href="#about">About</a>
-      <a href="#contact" class="hide-s">Contact</a>
+      <a href="#contact">Contact</a>
       <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">
         <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
