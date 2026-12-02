@@ -149,6 +149,7 @@
   .hero-copy { grid-column: 1 / span 7; }
   .status { display: flex; flex-wrap: wrap; gap: 0 var(--s1); }
   .status span { white-space: nowrap; }
+  @media (max-width: 600px) { .status { flex-direction: column; gap: 2px; } .status .sep { display: none; } }
   .hero h1 { font-size: var(--fs-80); line-height: 1; letter-spacing: -0.032em; margin-top: var(--s3); }
   .role { font-family: var(--display); font-weight: 600; font-size: var(--fs-24); letter-spacing: -0.015em; line-height: 1.25; color: var(--ink-2); margin-top: var(--s2); }
   .hero .lead { margin-top: var(--s3); max-width: 50ch; }
@@ -314,7 +315,7 @@
 <header class="hero" id="top">
   <div class="wrap grid">
     <div class="hero-copy">
-      <p class="status small"><span>Open to new opportunities</span><span aria-hidden="true">·</span><span>Budapest, Hungary</span></p>
+      <p class="status small"><span>Open to new opportunities</span><span class="sep" aria-hidden="true">·</span><span>Budapest, Hungary</span></p>
       <h1>Tamás Gábor Varga</h1>
       <p class="role">Business &amp; Process Analyst</p>
       <p class="lead">Turning complexity into clarity. With four years of process engineering behind me, I turn complex processes and data into clear documentation, reports and working tools.</p>
