@@ -261,6 +261,13 @@
 
   /* ---------- contact ---------- */
   .contact .sec-head { margin-bottom: 0; }
+  .talk { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); }
+  .contact .talk h2 { grid-column: auto; }
+  .c-ico { display: flex; gap: var(--s1); }
+  .c-ico a { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border: 1px solid var(--line-2); border-radius: var(--r); transition: color .2s, border-color .2s; }
+  .c-ico a:hover { color: var(--accent); border-color: currentColor; }
+  .c-ico a:active { transform: scale(.96); }
+  .c-ico svg { width: 20px; height: 20px; }
   .contact .lead { grid-column: 1 / span 7; margin-top: var(--s3); max-width: 46ch; }
   .c-links { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; margin-top: var(--s6); border-top: 1px solid var(--ink); }
   .c-links a { display: flex; flex-direction: column; gap: 4px; padding: var(--s3) 0; border-bottom: 1px solid var(--line-2); transition: color .2s; }
@@ -477,7 +484,13 @@
 <section id="contact" class="contact">
   <div class="wrap">
     <div class="grid sec-head rv">
-      <h2>Let&rsquo;s talk.</h2>
+      <div class="talk">
+        <h2>Let&rsquo;s talk.</h2>
+        <div class="c-ico">
+          <a href="mailto:vtamasgabor@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m3.8 6.5 8.2 6.3 8.2-6.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></a>
+          <a href="https://www.linkedin.com/in/vargatamasgabor/" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
+        </div>
+      </div>
     </div>
     <div class="grid rv">
       <p class="lead">Open to business and process analyst roles, and to conversations about websites and digital tools.</p>
