@@ -292,6 +292,10 @@
     *, *::before, *::after { transition-duration: 0s !important; }
     .shot:hover .frame, .shot.bare:hover img { transform: none; }
   }
+  /* Apple-style continuous corners; unsupported browsers keep plain border-radius */
+  @supports (corner-shape: squircle) {
+    .skip, .btn, .shot .frame { corner-shape: squircle; }
+  }
 </style>
 </head>
 <body>
