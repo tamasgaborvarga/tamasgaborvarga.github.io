@@ -161,17 +161,12 @@
   .btn.primary:hover { background: var(--ink-2); border-color: var(--ink-2); }
   .btn:active { transform: scale(.98); }
   .btn .ico { width: 16px; height: 16px; flex: none; }
-  .btn.li { width: 48px; padding: 0; border-color: transparent; background: none; color: var(--ink); }
-  .btn.li:hover { border-color: transparent; color: var(--accent); }
-  .btn.li .t, .btn.li .arr { display: none; }
-  .btn.li .ico { width: 30px; height: 30px; }
   .btn:hover .arr.down { transform: translateY(2px); }
   @media (min-width: 961px) { .btn.explore { display: none; } }
   @media (max-width: 960px) { .btn.touch { background: none; color: var(--ink); border-color: var(--line-2); } }
   @media (max-width: 600px) {
     .btn { padding: 0 14px; font-size: var(--fs-14); min-height: 46px; }
-    .btn.li { width: 46px; }
-  }
+    }
 
   .index { grid-column: 9 / -1; }
   .index h2 { font-family: var(--text); font-size: var(--fs-14); font-weight: 500; color: var(--muted); padding-bottom: var(--s1); border-bottom: 1px solid var(--ink); }
@@ -328,7 +323,6 @@
       <div class="btns">
         <a class="btn primary explore" href="#work">Explore projects <span class="arr down" aria-hidden="true">↓</span></a>
         <a class="btn primary touch" href="#contact">Get in touch</a>
-        <a class="btn li" href="https://www.linkedin.com/in/vargatamasgabor/" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg><span class="t">LinkedIn</span> <span class="arr ext" aria-hidden="true">↗</span></a>
       </div>
     </div>
 
