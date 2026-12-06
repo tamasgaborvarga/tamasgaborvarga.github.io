@@ -161,14 +161,16 @@
   .btn.primary:hover { background: var(--ink-2); border-color: var(--ink-2); }
   .btn:active { transform: scale(.98); }
   .btn .ico { width: 16px; height: 16px; flex: none; }
+  .btn.li { width: 48px; padding: 0; border-color: transparent; background: none; color: var(--ink); }
+  .btn.li:hover { border-color: transparent; color: var(--accent); }
+  .btn.li .t, .btn.li .arr { display: none; }
+  .btn.li .ico { width: 30px; height: 30px; }
   .btn:hover .arr.down { transform: translateY(2px); }
   @media (min-width: 961px) { .btn.explore { display: none; } }
   @media (max-width: 960px) { .btn.touch { background: none; color: var(--ink); border-color: var(--line-2); } }
   @media (max-width: 600px) {
     .btn { padding: 0 14px; font-size: var(--fs-14); min-height: 46px; }
-    .btn.li { width: 46px; padding: 0; }
-    .btn.li .t, .btn.li .arr { display: none; }
-    .btn.li .ico { width: 18px; height: 18px; }
+    .btn.li { width: 46px; }
   }
 
   .index { grid-column: 9 / -1; }
