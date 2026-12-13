@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('theme');
+      var theme = saved || 'light'; // alapból világos (user kérése, 2026-12-02); sötét csak a kapcsolóval
+      document.documentElement.setAttribute('data-theme', theme);
+    } catch (e) {}
+  })();
+</script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Guesthouse Booking System — Tamás Gábor Varga</title>
+<meta name="description" content="A booking CRM, public availability calendar, two-way iCal sync and analytics for a family guesthouse, built on Supabase and Cloudflare." />
+<meta name="color-scheme" content="light dark" />
+<meta name="theme-color" content="#f5f4f0" id="themeColorMeta" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Guesthouse Booking System — Tamás Gábor Varga" />
+<meta property="og:description" content="One source of truth for a family guesthouse: CRM, availability calendar, iCal sync and analytics." />
+<meta property="og:url" content="https://tamasgaborvarga.github.io/holdudvar-case.html" />
+<meta property="og:image" content="https://tamasgaborvarga.github.io/holdudvar-case/architecture.webp" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='7'%20fill='%2316181d'/%3E%3Ctext%20x='16'%20y='22'%20font-family='Arial,sans-serif'%20font-size='13'%20font-weight='700'%20fill='white'%20text-anchor='middle'%3ETGV%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700&display=swap" rel="stylesheet" />
+<style>
+  :root { color-scheme: light; }
+  :root[data-theme="dark"] { color-scheme: dark; }
+  /* 2026-12-02: a főoldal (index.html) arculatához igazítva — törtfehér, monokróm, Inter Tight címek */
+  :root {
+    --bg: #f5f4f0; --surface: #fbfaf7; --ink: #17171a; --ink-2: #3a3a3e; --muted: #6c6b68;
+    --line: #dedcd5; --line-2: #cbc8bf; --shadow: rgba(40, 34, 24, 0.10);
+    --max: 1200px; --gut: clamp(20px, 4vw, 48px);
+    --display: 'Inter Tight', 'Inter', system-ui, sans-serif;
+  }
+  :root[data-theme="dark"] {
+    --bg: #111112; --surface: #18181a; --ink: #f1efe9; --ink-2: #d6d3cb; --muted: #9b998f;
+    --line: #2a2a2d; --line-2: #3a3a3e; --shadow: rgba(0, 0, 0, 0.45);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; font-synthesis: none; }
+  body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; height: auto; }
+  h1, h2, h3 { font-family: var(--display); font-weight: 600; letter-spacing: -0.025em; line-height: 1.05; text-wrap: balance; }
+  p, li, figcaption { text-wrap: pretty; }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 3px; }
+  .skip { position: absolute; left: 16px; top: -60px; z-index: 100; padding: 10px 16px; border-radius: 6px; background: var(--ink); color: var(--bg); font-size: 14px; font-weight: 600; }
+  .skip:focus { top: 12px; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gut); }
+  .label { font-family: var(--display); font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* NAV */
+  nav { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { font-family: var(--display); font-weight: 700; font-size: 18px; letter-spacing: -0.02em; }
+  .nav-r { display: flex; align-items: center; gap: 20px; }
+  .back { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 14px; font-weight: 500; color: var(--muted); transition: color .2s; white-space: nowrap; }
+  .back:hover { color: var(--ink); }
+  @media (max-width: 420px) { .back .long { display: none; } }
+  .theme-toggle { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-right: -10px; border: 0; background: none; color: var(--muted); cursor: pointer; }
+  .theme-toggle:hover { color: var(--ink); }
+  .theme-toggle svg { width: 18px; height: 18px; }
+  .theme-toggle .i-sun { display: none; }
+  :root[data-theme="dark"] .theme-toggle .i-sun { display: block; }
+  :root[data-theme="dark"] .theme-toggle .i-moon { display: none; }
+
+  /* INTRO */
+  .intro { padding: clamp(72px, 11vw, 140px) 0 clamp(64px, 8vw, 100px); border-bottom: 1px solid var(--line); }
+  .intro-grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 64px; align-items: end; }
+  @media (max-width: 960px) { .intro-grid { grid-template-columns: 1fr; gap: 48px; } }
+  .intro h1 { font-size: clamp(40px, 6.4vw, 88px); letter-spacing: -0.028em; line-height: 1; margin-top: 26px; max-width: 13ch; }
+  .lead-para { font-size: clamp(17px, 1.6vw, 20px); color: var(--ink-2); max-width: 56ch; margin-top: 30px; line-height: 1.55; }
+  .index { border-top: 1px solid var(--ink); }
+  .index .label { display: block; padding: 14px 0 6px; }
+  .index a { display: grid; grid-template-columns: 34px 1fr auto; gap: 8px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 15px; font-weight: 500; transition: padding .25s; }
+  .index a span:first-child { font-family: var(--display); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .index a span:last-child { color: var(--muted); font-size: 13px; }
+  .index a:hover { padding-left: 6px; }
+
+  /* CASE */
+  .case { padding: clamp(80px, 10vw, 130px) 0; border-bottom: 1px solid var(--line); scroll-margin-top: 64px; }
+  .case:last-of-type { border-bottom: none; }
+  .case-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: end; }
+  @media (max-width: 860px) { .case-head { grid-template-columns: 1fr; gap: 14px; } }
+  .cat { display: flex; align-items: baseline; gap: 14px; }
+  .cat .n { font-family: var(--display); font-size: 13px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .case h2 { font-size: clamp(36px, 5.4vw, 68px); margin-top: 14px; }
+  .case .where { color: var(--ink-2); font-size: 17px; max-width: 46ch; }
+
+  .shots { display: grid; gap: clamp(24px, 3vw, 40px); margin-top: clamp(40px, 5vw, 64px); }
+  .duo { margin: 0 -2%; }
+  .duo-d { display: none; }
+  :root[data-theme="dark"] .duo-l { display: none; }
+  :root[data-theme="dark"] .duo-d { display: block; }
+  .shot { border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: var(--surface); box-shadow: 0 18px 40px -18px var(--shadow); }
+  :root[data-theme="dark"] .shot img { filter: brightness(.88) contrast(1.04); }
+
+  .logos { display: grid; grid-template-columns: 1fr 1.3fr; gap: 16px; margin-top: clamp(24px, 3vw, 40px); }
+  @media (max-width: 760px) { .logos { grid-template-columns: 1fr; } }
+  .logo-card { display: flex; flex-direction: column; gap: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 12px; }
+  .logo-stage { display: grid; place-items: center; border-radius: 4px; padding: 30px 22px; min-height: 150px; }
+  .logo-stage.dark { background: #222326; flex: 1; }
+  .logo-stage.light { background: #f3f2ee; border: 1px solid #e3e1da; min-height: 110px; padding: 20px; }
+  .logo-old { width: min(100%, 300px); }
+  .logo-new { width: min(100%, 360px); }
+  .logo-sym { width: 64px; }
+  .logo-stk { width: min(100%, 150px); }
+  .logo-row { display: grid; grid-template-columns: 1fr 1.6fr; gap: 10px; }
+  .logo-card figcaption, .scene figcaption { font-size: 14px; line-height: 1.55; color: var(--muted); padding: 2px 4px 4px; }
+  .logo-card b, .scene figcaption b { display: block; color: var(--ink); font-weight: 600; margin-bottom: 2px; }
+  .metals { list-style: none; display: flex; flex-direction: column; border-top: 1px solid var(--line); margin: 0 4px; }
+  .metals li { display: grid; grid-template-columns: 14px 28px 1fr auto; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+  .metals .sw { width: 14px; height: 14px; border-radius: 3px; box-shadow: inset 0 0 0 1px rgba(127,127,127,.35); }
+  .metals b { font-family: var(--display); font-weight: 700; }
+  .metals span:not(.sw) { color: var(--muted); }
+  .metals em { font-style: normal; font-variant-numeric: tabular-nums; color: var(--muted); }
+  .logo-note { font-size: 12.5px; color: var(--muted); padding: 2px 4px 4px; }
+
+  .scene { margin: 0 -2%; }
+  .sc-box { position: relative; overflow: hidden; }
+  .sc-in { position: absolute; top: 0; left: 0; transform-origin: 0 0; transform: scale(var(--s, 0.5)); }
+  .sc-base, .sc-fx, .sc-mask { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .sc-fx { pointer-events: none; }
+  .sc-mask { -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
+  .sc-scr { position: absolute; top: 0; left: 0; transform-origin: 0 0; overflow: hidden; background: #000; }
+  .sc-scr > img, .sc-scr iframe { position: absolute; top: 0; left: 0; }
+  .sc-scr iframe { border: 0; color-scheme: light dark; pointer-events: none; }
+  /* kézben tartott iPhone a MacBook alatt (ALCUFER): a kar jobbra fut ki, ezért jobbra zárt */
+  .duo.hand { width: 68%; margin: -2% -2% 0 auto; }
+  .scene figcaption { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; margin: 14px 2% 0; }
+  @media (max-width: 700px) {
+    .duo, .scene { margin-left: calc(-1 * var(--gut)); margin-right: calc(-1 * var(--gut)); }
+    .duo.hand { width: auto; margin: 6px calc(-1 * var(--gut)) 0 0; }
+    .scene figcaption { margin: 14px var(--gut) 0; }
+  }
+  .intro-btn { flex: none; font: 600 13px/1 'Inter', sans-serif; color: var(--ink); min-height: 40px; padding: 0 18px; border-radius: 6px; border: 1px solid var(--line-2); background: none; cursor: pointer; transition: border-color .2s; }
+  .intro-btn:hover { border-color: var(--ink); }
+
+  /* előtte / utána */
+  .story { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 4vw, 56px); margin-top: clamp(48px, 6vw, 72px); }
+  @media (max-width: 760px) { .story { grid-template-columns: 1fr; } }
+  .story > div { border-top: 1px solid var(--ink); }
+  .story h3 { font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); padding: 14px 0 4px; }
+  .story ul { list-style: none; }
+  .story li { padding: 13px 0; border-bottom: 1px solid var(--line); font-size: 15px; line-height: 1.55; color: var(--ink-2); }
+
+  .case-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; margin-top: 32px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px; }
+  .meta span { font-size: 12.5px; color: var(--muted); border: 1px solid var(--line-2); border-radius: 999px; padding: 4px 11px; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border-radius: 6px; font-size: 15px; font-weight: 500; background: var(--ink); color: var(--bg); border: 1px solid var(--ink); transition: background .2s; }
+  .btn:hover { background: var(--ink-2); }
+  .btn .arr { transition: transform .2s; }
+  .btn:hover .arr { transform: translate(2px, -2px); }
+  .note { color: var(--muted); font-size: 13px; margin-top: 40px; }
+
+  footer { padding: 36px 0 44px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; animation: none !important; }
+  }
+
+  .sec { padding: clamp(64px, 8vw, 104px) 0; border-bottom: 1px solid var(--line); }
+  .sec h2 { font-size: clamp(30px, 4vw, 48px); margin-top: 12px; }
+  .sec .txt { color: var(--ink-2); font-size: 17px; max-width: 60ch; margin-top: 18px; line-height: 1.6; }
+  .two { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.3fr); gap: clamp(28px,5vw,72px); align-items: start; }
+  @media (max-width: 860px) { .two { grid-template-columns: 1fr; } }
+  .bul { list-style: none; margin-top: 22px; border-top: 1px solid var(--ink); }
+  .bul li { padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 15px; color: var(--ink-2); }
+  .arch { margin-top: 40px; }
+  .arch a { display: block; }
+  .phone { max-width: 300px; margin: 0 auto; }
+  .pend { display: inline-block; margin-top: 22px; font-size: 13px; color: var(--muted); border: 1px solid var(--line-2); border-radius: 999px; padding: 8px 16px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; margin-top: 36px; }
+  @media (max-width: 860px) { .grid3 { grid-template-columns: 1fr; } }
+  .box { border: 1px solid var(--line); border-radius: 6px; background: var(--surface); padding: 20px; }
+  .box h3 { font-size: 18px; letter-spacing: -0.01em; line-height: 1.2; }
+  .box p { color: var(--ink-2); font-size: 15px; margin-top: 8px; }
+  .stack { margin-top: 28px; display: grid; gap: 0; border-top: 1px solid var(--ink); }
+  .stack div { display: grid; grid-template-columns: 180px 1fr; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+  .stack b { font-family: var(--display); font-weight: 600; }
+  .stack span { color: var(--ink-2); }
+  @media (max-width: 600px) { .stack div { grid-template-columns: 1fr; gap: 2px; } }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Tamás Gábor Varga — home">TGV</a>
+    <div class="nav-r">
+      <a class="back" href="index.html#work">← Back<span class="long"> to all work</span></a>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Dark mode" aria-pressed="false">
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<header class="intro">
+  <div class="wrap">
+    <p class="label">Family business case · Hospitality · Business systems</p>
+    <h1 style="max-width:16ch">Guesthouse Booking System</h1>
+    <p class="lead-para">
+      One source of truth for a family guesthouse: a booking CRM, a public
+      availability calendar, a two-way calendar sync with a booking portal, and an analytics
+      dashboard built on six seasons of bookings.
+    </p>
+    <div class="arch">
+      <a class="shot" href="holdudvar-case/architecture.webp" target="_blank" rel="noopener" aria-label="Open the architecture diagram at full size (opens in a new tab)"><img src="holdudvar-case/architecture.webp" width="2880" height="2013" alt="Architecture diagram: website, CRM, Supabase database, Cloudflare Worker and iCal sync with a booking portal" /></a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="sec">
+    <div class="wrap two">
+      <div>
+        <p class="label">01 · The problem</p>
+        <h2>Bookings lived in two places</h2>
+      </div>
+      <div>
+        <p class="txt" style="margin-top:0">Bookings were kept in a spreadsheet and in a booking portal, so the two could drift apart and a double booking was always possible. There was no public view of free dates and no way to see the seasons side by side.</p>
+        <ul class="bul">
+          <li>The database itself refuses overlapping stays, whoever enters them</li>
+          <li>Guests only ever see which days are taken, never who booked</li>
+          <li>Runs on free-tier services, no servers to maintain</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <p class="label">02 · Website</p>
+      <h2>The public site and calendar</h2>
+      <p class="txt">A three-language website (Hungarian, English, German) with the apartments, prices, gallery and a free-dates calendar that reads from the same database as the CRM.</p>
+      <span class="pend">Ready and waiting for its domain, launching soon</span>
+      <figure class="duo" style="margin-top:44px">
+        <img class="duo-l" src="work/holdudvar-duo-light.webp" width="1876" height="1188" alt="The guesthouse website on a MacBook and an iPhone" loading="lazy" />
+        <img class="duo-d" src="work/holdudvar-duo-dark.webp" width="1876" height="1188" alt="" loading="lazy" />
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <p class="label">03 · System</p>
+      <h2>CRM, sync and safeguards</h2>
+      <div class="grid3">
+        <div class="box"><h3>Booking CRM</h3><p>Calendar, guests and statistics for the owner and staff, with a one-click full backup.</p></div>
+        <div class="box"><h3>Two-way iCal sync</h3><p>The portal reads our bookings through a secret-token feed, and its bookings come back every 30 minutes.</p></div>
+        <div class="box"><h3>Safe by design</h3><p>Row-level security on every table, magic-link sign-in with sign-ups disabled, and an overlap rule in the database.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap two">
+      <div>
+        <p class="label">04 · Analytics</p>
+        <h2>Six seasons of demand</h2>
+        <p class="txt">An interactive dashboard on the historical bookings: seasonality, sales channels and guest profile.</p>
+        <p style="margin-top:24px"><a class="btn" href="holdudvar.html">Open the dashboard <span class="arr">→</span></a></p>
+      </div>
+      <div class="shot"><img src="img/holdudvar.webp" width="2880" height="1800" alt="Analytics dashboard of six seasons of bookings" loading="lazy" /></div>
+    </div>
+  </section>
+
+  <section class="sec" style="border-bottom:none">
+    <div class="wrap">
+      <p class="label">05 · Tech stack</p>
+      <h2>What it is built with</h2>
+      <div class="stack">
+        <div><b>Data and logic</b><span>PostgreSQL, Supabase Auth, REST API, row-level security, pg_cron, SQL functions</span></div>
+        <div><b>Edge</b><span>Cloudflare Workers (iCal feed), GitHub Pages</span></div>
+        <div><b>Front end</b><span>Vanilla JavaScript, HTML, CSS</span></div>
+        <div><b>Integrations</b><span>iCal with Szállás.hu; reporting to the tourism registry stays manual in Vendégem</span></div>
+        <div><b>Testing</b><span>PGlite tests for the database rules</span></div>
+      </div>
+      <p class="note">A real system built for our own family guesthouse. Guest data is never shown here.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap"><span>© 2026 Tamás Gábor Varga</span><a href="index.html#work">← All work</a></div>
+</footer>
+<script>
+  (function () {
+    var THEME_COLORS = { light: '#f5f4f0', dark: '#111112' };
+    var root = document.documentElement;
+    var toggle = document.getElementById('themeToggle');
+    var meta = document.getElementById('themeColorMeta');
+    function apply(theme) {
+      root.setAttribute('data-theme', theme);
+      if (meta) meta.setAttribute('content', THEME_COLORS[theme]);
+      toggle.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
+    }
+    apply(root.getAttribute('data-theme') || 'light');
+    toggle.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem('theme', next); } catch (e) {}
+      apply(next);
+    });
+  })();
+</script>
+</body>
+</html>
