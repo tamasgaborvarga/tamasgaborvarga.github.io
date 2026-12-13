@@ -173,6 +173,13 @@
   @media (max-width: 860px) { .two { grid-template-columns: 1fr; } }
   .bul { list-style: none; margin-top: 22px; border-top: 1px solid var(--ink); }
   .bul li { padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 15px; color: var(--ink-2); }
+  .arch-d { display: block; width: 100%; aspect-ratio: 1960 / 1370; border: 1px solid var(--line); border-radius: 6px; background: #F7F8FA; }
+  .arch-m { display: none; }
+  .arch-m object { display: block; width: 100%; aspect-ratio: 400 / 1509; border: 1px solid var(--line); border-radius: 12px; background: #F7F8FA; }
+  .flw { list-style: none; margin-top: 18px; border-top: 1px solid var(--ink); }
+  .flw li { display: grid; grid-template-columns: 26px 1fr; gap: 12px; align-items: center; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 15px; color: var(--ink-2); }
+  .flw i { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #B9482C; color: #fff; font: 700 12px/1 'Inter', sans-serif; font-style: normal; }
+  @media (max-width: 800px) { .arch-d { display: none; } .arch-m { display: block; } }
   .arch { margin-top: 40px; }
   .arch a { display: block; }
   .phone { max-width: 300px; margin: 0 auto; }
@@ -216,7 +223,11 @@
       dashboard built on six seasons of bookings.
     </p>
     <div class="arch">
-      <a class="shot" href="holdudvar-case/architecture.webp" target="_blank" rel="noopener" aria-label="Open the architecture diagram at full size (opens in a new tab)"><img src="holdudvar-case/architecture.webp" width="2880" height="2013" alt="Architecture diagram: website, CRM, Supabase database, Cloudflare Worker and iCal sync with a booking portal" /></a>
+      <object class="arch-d" type="image/svg+xml" data="holdudvar-case/arch-desktop.svg" aria-label="Architecture diagram of the guesthouse booking system: website, CRM, Supabase database, Cloudflare Worker and iCal sync with a booking portal"><img src="holdudvar-case/architecture.webp" width="2880" height="2013" alt="Architecture diagram of the guesthouse booking system" /></object>
+      <div class="arch-m">
+        <object type="image/svg+xml" data="holdudvar-case/arch-mobile.svg" aria-label="Architecture diagram of the guesthouse booking system, top to bottom"><img src="holdudvar-case/architecture.webp" width="2880" height="2013" alt="Architecture diagram of the guesthouse booking system" /></object>
+        <ol class="flw"><li><i>1</i><span>The guest opens the website.</span></li><li><i>2</i><span>The calendar fetches booked days only.</span></li><li><i>3</i><span>An operator signs in and books in the CRM.</span></li><li><i>4</i><span>The database rejects overlapping bookings.</span></li><li><i>5</i><span>A full backup is one click.</span></li><li><i>6</i><span>Szállás.hu polls CRM bookings via iCal.</span></li><li><i>7</i><span>Szállás.hu bookings come back every 30 minutes.</span></li><li><i>8</i><span>NTAK reporting stays in Vendégem, by hand.</span></li></ol>
+      </div>
     </div>
   </div>
 </header>
