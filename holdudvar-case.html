@@ -190,6 +190,8 @@
   .box { border: 1px solid var(--line); border-radius: 6px; background: var(--surface); padding: 20px; }
   .box h3 { font-size: 18px; letter-spacing: -0.01em; line-height: 1.2; }
   .box p { color: var(--ink-2); font-size: 15px; margin-top: 8px; }
+  .crm { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; margin-top: 28px; }
+  @media (max-width: 860px) { .crm { grid-template-columns: 1fr; } }
   .stack { margin-top: 28px; display: grid; gap: 0; border-top: 1px solid var(--ink); }
   .stack div { display: grid; grid-template-columns: 180px 1fr; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
   .stack b { font-family: var(--display); font-weight: 600; }
@@ -274,6 +276,11 @@
         <div class="box"><h3>Two-way iCal sync</h3><p>The portal reads our bookings through a secret-token feed, and its bookings come back every 30 minutes.</p></div>
         <div class="box"><h3>Safe by design</h3><p>Row-level security on every table, magic-link sign-in with sign-ups disabled, and an overlap rule in the database.</p></div>
       </div>
+      <div class="crm">
+        <div class="shot"><img src="holdudvar-case/crm-naptar.webp" width="2880" height="1800" alt="The CRM booking calendar: three apartments by day, with bookings coloured by channel" loading="lazy" /></div>
+        <div class="shot"><img src="holdudvar-case/crm-vendegek.webp" width="2880" height="1800" alt="The CRM guest list: search, segments, stays and revenue per guest" loading="lazy" /></div>
+      </div>
+      <p class="note" style="margin-top:20px">CRM screens show sample data: invented names and contacts, bookings with altered amounts. No real guest appears here.</p>
     </div>
   </section>
 
