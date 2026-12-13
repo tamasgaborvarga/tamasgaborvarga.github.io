@@ -24,7 +24,7 @@ text{font-family:'Inter',sans-serif;fill:#202321}
 .flow.c-ink,.flow.c-blue,.flow.c-green{stroke:#B9482C}
 @keyframes dots{to{stroke-dashoffset:-26.1}}
 @keyframes march{to{stroke-dashoffset:-13}}
-@media (prefers-reduced-motion:reduce){.flow{display:none}.edge.man{animation:none}}
+
 .port{fill:#FFFFFF;stroke:#3D403C;stroke-width:2}
 .lab rect{fill:#FFFFFF;stroke:#C9CCD1}.lab text{font:500 13.5px 'Inter';fill:#3D403C}
 .labm rect{stroke:#C9AE6A}
