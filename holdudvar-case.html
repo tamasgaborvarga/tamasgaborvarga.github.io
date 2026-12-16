@@ -197,6 +197,20 @@
   .stack b { font-family: var(--display); font-weight: 600; }
   .stack span { color: var(--ink-2); }
   @media (max-width: 600px) { .stack div { grid-template-columns: 1fr; gap: 2px; } }
+  /* eredmények */
+  .kpis { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); border-top: 1px solid var(--ink); }
+  @media (max-width: 900px) { .kpis { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+  @media (max-width: 480px) { .kpis { grid-template-columns: 1fr; } }
+  .kpis div { padding: 20px 20px 22px 0; border-bottom: 1px solid var(--line); }
+  .kpis b { display: block; font-family: var(--display); font-weight: 600; font-size: clamp(28px, 3.2vw, 40px); letter-spacing: -0.025em; line-height: 1.05; }
+  .kpis span { display: block; margin-top: 8px; font-size: 14px; color: var(--ink-2); max-width: 30ch; }
+  /* három szál */
+  .threads { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: clamp(20px, 3vw, 40px); margin-top: 36px; }
+  @media (max-width: 860px) { .threads { grid-template-columns: 1fr; } }
+  .threads > div { border-top: 1px solid var(--ink); }
+  .threads h3 { font-size: 18px; letter-spacing: -0.01em; padding: 14px 0 6px; }
+  .threads .flw { border-top: 0; margin-top: 0; }
+  .story .after { border-top-color: #B9482C; }
 </style>
 </head>
 <body>
@@ -229,13 +243,24 @@
       <object class="arch-d" type="image/svg+xml" data="holdudvar-case/arch-desktop.svg" aria-label="Architecture diagram of the guesthouse booking system: website, CRM, quote automation, Supabase database, Cloudflare Worker and iCal sync with a booking portal"><img src="holdudvar-case/architecture.webp" width="2880" height="2175" alt="Architecture diagram of the guesthouse booking system" /></object>
       <div class="arch-m">
         <object type="image/svg+xml" data="holdudvar-case/arch-mobile.svg" aria-label="Architecture diagram of the guesthouse booking system, top to bottom"><img src="holdudvar-case/architecture.webp" width="2880" height="2175" alt="Architecture diagram of the guesthouse booking system" /></object>
-        <ol class="flw"><li><i>1</i><span>The guest opens the website.</span></li><li><i>2</i><span>The calendar fetches booked days only.</span></li><li><i>3</i><span>An operator signs in and books in the CRM.</span></li><li><i>4</i><span>The database rejects overlapping bookings.</span></li><li><i>5</i><span>A full backup is one click.</span></li><li><i>6</i><span>Szállás.hu polls CRM bookings via iCal.</span></li><li><i>7</i><span>Szállás.hu bookings come back every 30 minutes.</span></li><li><i>8</i><span>NTAK reporting stays in Vendégem, by hand.</span></li><li><i>9</i><span>The enquiry goes to the quote automation.</span></li><li><i>10</i><span>It fetches live prices and free dates.</span></li><li><i>11</i><span>If free, the guest gets a quote in minutes.</span></li></ol>
       </div>
     </div>
   </div>
 </header>
 
 <main id="main">
+
+  <section class="sec" aria-label="Outcomes">
+    <div class="wrap">
+      <p class="label">Outcomes</p>
+      <div class="kpis" style="margin-top:18px">
+        <div><b>0 Ft</b><span>monthly running cost: every part runs on free-tier services</span></div>
+        <div><b>Minutes</b><span>to answer a quote request, automatically; replies used to be written by hand</span></div>
+        <div><b>9</b><span>booking records corrected after checking the CRM against the official guest register</span></div>
+        <div><b>57% → 39%</b><span>direct share of bookings, 2025 to 2026: the drop the new direct pricing is meant to reverse</span></div>
+      </div>
+    </div>
+  </section>
 
   <section class="sec">
     <div class="wrap two">
@@ -252,14 +277,57 @@
         </ul>
       </div>
     </div>
+    <div class="wrap">
+      <div class="story">
+        <div><h3>Before</h3><ul>
+          <li>Bookings in a spreadsheet and in the portal, kept in sync by hand</li>
+          <li>Prices worked out case by case</li>
+          <li>Every enquiry answered by hand</li>
+          <li>No public view of free dates</li>
+        </ul></div>
+        <div class="after"><h3>After</h3><ul>
+          <li>One database; the portal syncs through iCal</li>
+          <li>Prices calculated from rules stored in the database</li>
+          <li>Enquiries answered automatically with price and availability</li>
+          <li>A public calendar that shows taken days only</li>
+        </ul></div>
+      </div>
+    </div>
   </section>
 
   <section class="sec">
     <div class="wrap">
-      <p class="label">02 · Website</p>
+      <p class="label">02 · How it works</p>
+      <h2>Three threads, one database</h2>
+      <p class="txt">The numbers match the steps in the diagram above.</p>
+      <div class="threads">
+        <div><h3>Guest and quote</h3><ol class="flw">
+          <li><i>1</i><span>The guest opens the website.</span></li>
+          <li><i>2</i><span>The calendar fetches booked days only.</span></li>
+          <li><i>9</i><span>The enquiry goes to the quote automation.</span></li>
+          <li><i>10</i><span>It fetches live prices and free dates.</span></li>
+          <li><i>11</i><span>If free, the guest gets a quote in minutes.</span></li>
+        </ol></div>
+        <div><h3>Operator</h3><ol class="flw">
+          <li><i>3</i><span>An operator signs in and books in the CRM.</span></li>
+          <li><i>4</i><span>The database rejects overlapping bookings.</span></li>
+          <li><i>5</i><span>A full backup is one click.</span></li>
+          <li><i>8</i><span>NTAK reporting stays in Vendégem, by hand.</span></li>
+        </ol></div>
+        <div><h3>Portal sync</h3><ol class="flw">
+          <li><i>6</i><span>Szállás.hu polls CRM bookings via iCal.</span></li>
+          <li><i>7</i><span>Szállás.hu bookings come back every 30 minutes.</span></li>
+        </ol></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <p class="label">03 · Website</p>
       <h2>The public site and calendar</h2>
       <p class="txt">A three-language website (Hungarian, English, German) with the apartments, a gallery and a free-dates calendar. Its price calculator reads live prices and availability from the CRM database and shows how much a guest saves by booking direct instead of through the portal.</p>
-      <span class="pend">Launching soon</span>
+      <span class="pend">Goes live with the 2027 season</span>
       <figure class="duo" style="margin-top:44px">
         <img class="duo-l" src="work/holdudvar-duo-light.webp" width="1876" height="1188" alt="The guesthouse website on a MacBook and an iPhone" loading="lazy" />
         <img class="duo-d" src="work/holdudvar-duo-dark.webp" width="1876" height="1188" alt="" loading="lazy" />
@@ -269,7 +337,7 @@
 
   <section class="sec">
     <div class="wrap">
-      <p class="label">03 · System</p>
+      <p class="label">04 · System</p>
       <h2>CRM, pricing and automation</h2>
       <div class="grid3">
         <div class="box"><h3>Booking CRM</h3><p>Calendar, guests and statistics for the owner and staff, with a one-click full backup. It installs on a phone like an app.</p></div>
@@ -277,7 +345,15 @@
         <div class="box"><h3>Automated quote replies</h3><p>When a guest sends an enquiry, the server recalculates the price and checks availability itself. If the dates are free, the guest gets the price, the deposit and a booking reference within minutes.</p></div>
         <div class="box"><h3>Empty-night finder</h3><p>Flags short gaps between bookings that are hard to sell and suggests a last-minute direct price that never goes below what a portal booking would net.</p></div>
         <div class="box"><h3>Two-way iCal sync</h3><p>The portal reads our bookings through a secret-token feed, and its bookings come back every 30 minutes.</p></div>
-        <div class="box"><h3>Safe by design</h3><p>Row-level security on every table, magic-link sign-in with sign-ups disabled, and an overlap rule in the database.</p></div>
+        <div class="box"><h3>Safe by design</h3><p>Row-level security on every table, magic-link sign-in with sign-ups disabled, and an overlap rule in the database. In plain terms: the public calendar can only say which days are taken, and guest data cannot be reached from a browser at all.</p></div>
+      </div>
+      <div class="two" style="margin-top:56px">
+        <div><h3 style="font-size:24px">What if…</h3></div>
+        <ul class="bul" style="margin-top:0">
+          <li>Two guests ask for the same dates? A quote never holds the dates. A stay is booked only after the deposit and a confirmation, and the database accepts only one booking per apartment and night.</li>
+          <li>A portal booking arrives while the calendar is up to 30 minutes behind? Nothing is booked instantly: every direct booking is a request that the family confirms, so the gap cannot turn into a double booking unnoticed.</li>
+          <li>Someone types in an overlapping stay by mistake? The database refuses it, whoever enters it.</li>
+        </ul>
       </div>
     </div>
   </section>
@@ -285,7 +361,7 @@
   <section class="sec">
     <div class="wrap two">
       <div>
-        <p class="label">04 · Decisions</p>
+        <p class="label">05 · Decisions</p>
         <h2>Pricing rules set from the data</h2>
       </div>
       <div>
@@ -302,7 +378,24 @@
   <section class="sec">
     <div class="wrap two">
       <div>
-        <p class="label">05 · Analytics</p>
+        <p class="label">06 · Data quality</p>
+        <h2>Checked against the official register</h2>
+      </div>
+      <div>
+        <p class="txt" style="margin-top:0">Guest registration happens in a separate system, Vendégem, which reports to the national tourism data service. After the 2026 season the CRM was reconciled against it, stay by stay.</p>
+        <ul class="bul">
+          <li>Six stays that were missing from the CRM were added.</li>
+          <li>Three bookings that never took place were marked as cancelled; each clashed with a stay the register confirmed.</li>
+          <li>The analytics dashboard was corrected to the reconciled figures.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap two">
+      <div>
+        <p class="label">07 · Analytics</p>
         <h2>Six seasons of demand</h2>
         <p class="txt">An interactive dashboard on the historical bookings: seasonality, sales channels and guest profile.</p>
         <p style="margin-top:24px"><a class="btn" href="holdudvar.html">Open the dashboard <span class="arr fwd">→</span></a></p>
@@ -313,8 +406,9 @@
 
   <section class="sec" style="border-bottom:none">
     <div class="wrap">
-      <p class="label">06 · Tech stack</p>
+      <p class="label">08 · Tech stack</p>
       <h2>What it is built with</h2>
+      <p class="txt">Why not an off-the-shelf booking system? Those are paid monthly, which weighs on a three-apartment family business, and they do not support house-specific pricing rules such as the direct-booking price or the empty-night finder. Guest registration stays in Vendégem, which is free at this size.</p>
       <div class="stack">
         <div><b>Data and logic</b><span>PostgreSQL, Supabase Auth, REST API, row-level security, pg_cron, SQL functions</span></div>
         <div><b>Edge</b><span>Cloudflare Workers (CRM app and iCal feed), GitHub Pages (website)</span></div>
