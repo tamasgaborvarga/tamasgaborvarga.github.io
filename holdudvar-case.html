@@ -13,12 +13,12 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Guesthouse Booking System — Tamás Gábor Varga</title>
-<meta name="description" content="A booking CRM, public availability calendar, two-way iCal sync and analytics for a family guesthouse, built on Supabase and Cloudflare." />
+<meta name="description" content="A booking CRM with a pricing engine, automated quote replies, a public availability calendar, two-way iCal sync and analytics for a family guesthouse, built on Supabase and Cloudflare." />
 <meta name="color-scheme" content="light dark" />
 <meta name="theme-color" content="#f5f4f0" id="themeColorMeta" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Guesthouse Booking System — Tamás Gábor Varga" />
-<meta property="og:description" content="One source of truth for a family guesthouse: CRM, availability calendar, iCal sync and analytics." />
+<meta property="og:description" content="One source of truth for a family guesthouse: CRM, pricing engine, automated quotes, iCal sync and analytics." />
 <meta property="og:url" content="https://tamasgaborvarga.github.io/holdudvar-case.html" />
 <meta property="og:image" content="https://tamasgaborvarga.github.io/holdudvar-case/architecture.webp" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='7'%20fill='%2316181d'/%3E%3Ctext%20x='16'%20y='22'%20font-family='Arial,sans-serif'%20font-size='13'%20font-weight='700'%20fill='white'%20text-anchor='middle'%3ETGV%3C/text%3E%3C/svg%3E" />
@@ -174,9 +174,9 @@
   @media (max-width: 860px) { .two { grid-template-columns: 1fr; } }
   .bul { list-style: none; margin-top: 22px; border-top: 1px solid var(--ink); }
   .bul li { padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 15px; color: var(--ink-2); }
-  .arch-d { display: block; width: 100%; aspect-ratio: 1960 / 1370; border: 1px solid var(--line); border-radius: 6px; background: #F7F8FA; }
+  .arch-d { display: block; width: 100%; aspect-ratio: 1960 / 1480; border: 1px solid var(--line); border-radius: 6px; background: #F7F8FA; }
   .arch-m { display: none; }
-  .arch-m object { display: block; width: 100%; aspect-ratio: 400 / 1509; border: 1px solid var(--line); border-radius: 12px; background: #F7F8FA; }
+  .arch-m object { display: block; width: 100%; aspect-ratio: 400 / 1589; border: 1px solid var(--line); border-radius: 12px; background: #F7F8FA; }
   .flw { list-style: none; margin-top: 18px; border-top: 1px solid var(--ink); }
   .flw li { display: grid; grid-template-columns: 26px 1fr; gap: 12px; align-items: center; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 15px; color: var(--ink-2); }
   .flw i { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #B9482C; color: #fff; font: 700 12px/1 'Inter', sans-serif; font-style: normal; }
@@ -221,15 +221,15 @@
     <p class="label">Family business case · Hospitality · Business systems</p>
     <h1 style="max-width:16ch">Guesthouse Booking System</h1>
     <p class="lead-para">
-      One source of truth for a family guesthouse: a booking CRM, a public
-      availability calendar, a two-way calendar sync with a booking portal, and an analytics
-      dashboard built on six seasons of bookings.
+      One source of truth for a family guesthouse: a booking CRM with a built-in pricing
+      engine, a website that quotes live prices and answers enquiries automatically, a two-way
+      calendar sync with a booking portal, and an analytics dashboard built on six seasons of bookings.
     </p>
     <div class="arch">
-      <object class="arch-d" type="image/svg+xml" data="holdudvar-case/arch-desktop.svg" aria-label="Architecture diagram of the guesthouse booking system: website, CRM, Supabase database, Cloudflare Worker and iCal sync with a booking portal"><img src="holdudvar-case/architecture.webp" width="2880" height="2013" alt="Architecture diagram of the guesthouse booking system" /></object>
+      <object class="arch-d" type="image/svg+xml" data="holdudvar-case/arch-desktop.svg" aria-label="Architecture diagram of the guesthouse booking system: website, CRM, quote automation, Supabase database, Cloudflare Worker and iCal sync with a booking portal"><img src="holdudvar-case/architecture.webp" width="2880" height="2175" alt="Architecture diagram of the guesthouse booking system" /></object>
       <div class="arch-m">
-        <object type="image/svg+xml" data="holdudvar-case/arch-mobile.svg" aria-label="Architecture diagram of the guesthouse booking system, top to bottom"><img src="holdudvar-case/architecture.webp" width="2880" height="2013" alt="Architecture diagram of the guesthouse booking system" /></object>
-        <ol class="flw"><li><i>1</i><span>The guest opens the website.</span></li><li><i>2</i><span>The calendar fetches booked days only.</span></li><li><i>3</i><span>An operator signs in and books in the CRM.</span></li><li><i>4</i><span>The database rejects overlapping bookings.</span></li><li><i>5</i><span>A full backup is one click.</span></li><li><i>6</i><span>Szállás.hu polls CRM bookings via iCal.</span></li><li><i>7</i><span>Szállás.hu bookings come back every 30 minutes.</span></li><li><i>8</i><span>NTAK reporting stays in Vendégem, by hand.</span></li></ol>
+        <object type="image/svg+xml" data="holdudvar-case/arch-mobile.svg" aria-label="Architecture diagram of the guesthouse booking system, top to bottom"><img src="holdudvar-case/architecture.webp" width="2880" height="2175" alt="Architecture diagram of the guesthouse booking system" /></object>
+        <ol class="flw"><li><i>1</i><span>The guest opens the website.</span></li><li><i>2</i><span>The calendar fetches booked days only.</span></li><li><i>3</i><span>An operator signs in and books in the CRM.</span></li><li><i>4</i><span>The database rejects overlapping bookings.</span></li><li><i>5</i><span>A full backup is one click.</span></li><li><i>6</i><span>Szállás.hu polls CRM bookings via iCal.</span></li><li><i>7</i><span>Szállás.hu bookings come back every 30 minutes.</span></li><li><i>8</i><span>NTAK reporting stays in Vendégem, by hand.</span></li><li><i>9</i><span>The enquiry goes to the quote automation.</span></li><li><i>10</i><span>It fetches live prices and free dates.</span></li><li><i>11</i><span>If free, the guest gets a quote in minutes.</span></li></ol>
       </div>
     </div>
   </div>
@@ -258,7 +258,7 @@
     <div class="wrap">
       <p class="label">02 · Website</p>
       <h2>The public site and calendar</h2>
-      <p class="txt">A three-language website (Hungarian, English, German) with the apartments, prices, gallery and a free-dates calendar that reads from the same database as the CRM.</p>
+      <p class="txt">A three-language website (Hungarian, English, German) with the apartments, a gallery and a free-dates calendar. Its price calculator reads live prices and availability from the CRM database and shows how much a guest saves by booking direct instead of through the portal.</p>
       <span class="pend">Launching soon</span>
       <figure class="duo" style="margin-top:44px">
         <img class="duo-l" src="work/holdudvar-duo-light.webp" width="1876" height="1188" alt="The guesthouse website on a MacBook and an iPhone" loading="lazy" />
@@ -270,9 +270,12 @@
   <section class="sec">
     <div class="wrap">
       <p class="label">03 · System</p>
-      <h2>CRM, sync and safeguards</h2>
+      <h2>CRM, pricing and automation</h2>
       <div class="grid3">
-        <div class="box"><h3>Booking CRM</h3><p>Calendar, guests and statistics for the owner and staff, with a one-click full backup.</p></div>
+        <div class="box"><h3>Booking CRM</h3><p>Calendar, guests and statistics for the owner and staff, with a one-click full backup. It installs on a phone like an app.</p></div>
+        <div class="box"><h3>Pricing engine</h3><p>Rates per apartment, season and channel live in the database with the rules: per-guest surcharges, child rates by age and an early-booking discount. The website and the CRM quote from the same source, and a checklist shows which portal prices still need updating.</p></div>
+        <div class="box"><h3>Automated quote replies</h3><p>When a guest sends an enquiry, the server recalculates the price and checks availability itself. If the dates are free, the guest gets the price, the deposit and a booking reference within minutes.</p></div>
+        <div class="box"><h3>Empty-night finder</h3><p>Flags short gaps between bookings that are hard to sell and suggests a last-minute direct price that never goes below what a portal booking would net.</p></div>
         <div class="box"><h3>Two-way iCal sync</h3><p>The portal reads our bookings through a secret-token feed, and its bookings come back every 30 minutes.</p></div>
         <div class="box"><h3>Safe by design</h3><p>Row-level security on every table, magic-link sign-in with sign-ups disabled, and an overlap rule in the database.</p></div>
       </div>
@@ -282,7 +285,24 @@
   <section class="sec">
     <div class="wrap two">
       <div>
-        <p class="label">04 · Analytics</p>
+        <p class="label">04 · Decisions</p>
+        <h2>Pricing rules set from the data</h2>
+      </div>
+      <div>
+        <p class="txt" style="margin-top:0">The booking history in the CRM was used to set the pricing rules, instead of copying what competitors do.</p>
+        <ul class="bul">
+          <li>The early-booking discount starts at 60 days, not 90: summer guests book a median 34 days before arrival, and only a quarter book 90 or more days ahead.</li>
+          <li>No price increase for 2027, although competitors' prices would allow one: peak-season occupancy slipped from 76% to 59%, so demand, not price, is the constraint.</li>
+          <li>Direct prices sit below the portal's list price, after checking that the portal's current terms no longer require price parity.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap two">
+      <div>
+        <p class="label">05 · Analytics</p>
         <h2>Six seasons of demand</h2>
         <p class="txt">An interactive dashboard on the historical bookings: seasonality, sales channels and guest profile.</p>
         <p style="margin-top:24px"><a class="btn" href="holdudvar.html">Open the dashboard <span class="arr fwd">→</span></a></p>
@@ -293,13 +313,13 @@
 
   <section class="sec" style="border-bottom:none">
     <div class="wrap">
-      <p class="label">05 · Tech stack</p>
+      <p class="label">06 · Tech stack</p>
       <h2>What it is built with</h2>
       <div class="stack">
         <div><b>Data and logic</b><span>PostgreSQL, Supabase Auth, REST API, row-level security, pg_cron, SQL functions</span></div>
-        <div><b>Edge</b><span>Cloudflare Workers (iCal feed), GitHub Pages</span></div>
-        <div><b>Front end</b><span>Vanilla JavaScript, HTML, CSS</span></div>
-        <div><b>Integrations</b><span>iCal with Szállás.hu; reporting to the tourism registry stays manual in Vendégem</span></div>
+        <div><b>Edge</b><span>Cloudflare Workers (CRM app and iCal feed), GitHub Pages (website)</span></div>
+        <div><b>Front end</b><span>Vanilla JavaScript, HTML, CSS; installable on a phone as a web app (PWA)</span></div>
+        <div><b>Integrations</b><span>iCal with Szállás.hu; Google Apps Script for enquiry e-mails; Booking.com being set up; reporting to the tourism registry stays manual in Vendégem</span></div>
         <div><b>Testing</b><span>PGlite tests for the database rules</span></div>
       </div>
       <p class="note">A real system built for our own family guesthouse. Guest data is never shown here.</p>
