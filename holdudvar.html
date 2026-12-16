@@ -232,8 +232,8 @@ const T={
     retTitle:'Returning guests', retHint:'Share of bookings from guests who stayed before (matched by name across years — approximate, a lower bound).', retTip:'returning',
     retNote:(rd,nd)=>`Returning guests book direct far more often (${rd}% vs ${nd}% for new guests) — loyalty becomes commission-free, higher-margin demand.`,
     grpTitle:'Group size', grpHint:'Guests per booking. Couples dominate; large / whole-house groups are rare but high-value.',
-    meth:'Occupancy = booked apartment-nights ÷ capacity (3 apartments × days in the month; fully open Apr–Oct). Returning guests are identified by name recurrence across years (approximate — spelling variants undercount). 2026 is a partial season.',
-    take1Label:'Seasonality', take1:'Peak season (Jul–Aug) runs near full; the shoulder months (May, Sep, Oct) are the real growth headroom.',
+    meth:'Occupancy = booked apartment-nights ÷ capacity (3 apartments × days in the month; fully open Apr–Oct). Returning guests are identified by name recurrence across years (approximate — spelling variants undercount).',
+    take1Label:'Seasonality', take1:'Peak season (Jul–Aug) carries the year, but it no longer fills: 59% in 2026. The shoulder months (May, Sep, Oct) are the real growth headroom.',
     take2Label:'Channels & loyalty', take2:'Repeat guests book direct far more often — loyalty turns into commission-free, higher-margin demand.',
     take3Label:'Demand shape', take3:'Couples and short stays dominate; whole-house bookings are few but punch well above their weight.',
     sectDemand:'Demand & seasonality', sectChannels:'Channels & loyalty', sectProfile:'Booking profile', sectApartments:'Apartments',
@@ -244,11 +244,11 @@ const T={
     insight:(pk,lo,peakY,peakC,lastY,lastC,dH,dHY)=>`Six seasons of self-collected booking data. Peak season (Jul–Aug) drives ${pk}% of ${lo}. Booking volume peaked in ${peakY} (${peakC}) and has softened since (${lastC} in ${lastY}), while the direct share reached its high of ${dH}% in ${dHY} — the lever that protects margin.`,
     occTitle:'Occupancy by month & season',
     occHint:'Apartment-nights booked ÷ capacity (3 apartments × days in month). Self-derived from booking records.',
-    occNote:'Peak months (Jul–Aug) run near 70–80% — close to full. The shoulder months (May, Sep, Oct) are the real headroom for growth. *2026 is a partial season.',
+    occNote:'Peak months (Jul–Aug) ran at 72–76% from 2022 to 2025, then fell to 59% in 2026. The shoulder months (May, Sep, Oct) are the real headroom for growth.',
     aptTitle:'Occupancy by apartment',
     aptHint:'Each apartment’s season occupancy over the selected years (2022–2026; 2021 has no apartment-level data). Capacity: Telihold & Félhold 2–4 guests, Holdfény 4–6.',
     aptNote:'The largest unit (Holdfény) is the least filled — demand skews to the smaller apartments and to couples; Holdfény mostly fills as part of whole-house bookings.',
-    footer:'Built by Tamás Gábor Varga · vanilla JS + Chart.js · data self-collected 2021–2026 (2026 partial).'
+    footer:'Built by Tamás Gábor Varga · vanilla JS + Chart.js · data self-collected 2021–2026.'
   },
   hu:{
     eyebrow:'Vendéglátás-analitika · saját gyűjtésű adat',
@@ -267,8 +267,8 @@ const T={
     retTitle:'Visszatérő vendégek', retHint:'A korábban már nálunk járt vendégek aránya (név-egyezés évek között — közelítő, alsó becslés).', retTip:'visszatérő',
     retNote:(rd,nd)=>`A visszatérő vendégek sokkal gyakrabban foglalnak direktben (${rd}% vs ${nd}% az újaknál) — vagyis jutalékmentesen, magasabb árréssel.`,
     grpTitle:'Csoportméret', grpHint:'Vendégszám foglalásonként. A párok dominálnak; a nagy / egész-házas csoport ritka, de értékes.',
-    meth:'Kihasználtság = lefoglalt apartman-éjszaka ÷ kapacitás (3 apartman × hónap napjai; ápr–okt végig nyitva). A visszatérő vendég név-ismétlésből (közelítő — elírások miatt alsó becslés). A 2026 részleges szezon.',
-    take1Label:'Szezonalitás', take1:'A csúcsszezon (júl–aug) közel teltház; a növekedés tartaléka a holtszezon (máj, szep, okt).',
+    meth:'Kihasználtság = lefoglalt apartman-éjszaka ÷ kapacitás (3 apartman × hónap napjai; ápr–okt végig nyitva). A visszatérő vendég név-ismétlésből (közelítő — elírások miatt alsó becslés).',
+    take1Label:'Szezonalitás', take1:'A csúcsszezon (júl–aug) viszi az évet, de már nem telik meg: 2026-ban 59%. A növekedés tartaléka a holtszezon (máj, szep, okt).',
     take2Label:'Csatornák és hűség', take2:'A visszatérő vendégek jóval gyakrabban foglalnak direktben — vagyis jutalékmentesen, magasabb árréssel.',
     take3Label:'Keresleti profil', take3:'Többségében párok, rövid tartózkodással; az egész ház kiadása ritka, de ezek a legnagyobb foglalások.',
     sectDemand:'Kereslet és szezonalitás', sectChannels:'Csatornák és hűség', sectProfile:'Foglalási profil', sectApartments:'Apartmanok',
@@ -279,11 +279,11 @@ const T={
     insight:(pk,lo,peakY,peakC,lastY,lastC,dH,dHY)=>`Hat szezon saját gyűjtésű foglalási adata. A csúcsszezon (júl–aug) a ${lo} ${pk}%-át adja. A foglalási volumen ${peakY}-ban tetőzött (${peakC}), azóta csökkent (${lastC} ${lastY}-ben), miközben a direkt arány ${dHY}-ben érte el a csúcsát (${dH}%) — ez védi az árrést.`,
     occTitle:'Kihasználtság hónap és szezon szerint',
     occHint:'Lefoglalt apartman-éjszaka ÷ kapacitás (3 apartman × hónap napjai). Saját számítás a foglalásokból.',
-    occNote:'A csúcshónapok (júl–aug) ~70–80% — közel teltház. A növekedés tartaléka a holtszezon (máj, szep, okt). *A 2026 részleges szezon.',
+    occNote:'A csúcshónapok (júl–aug) 2022–2025 között 72–76%-on futottak, 2026-ban 59%-ra estek. A növekedés tartaléka a holtszezon (máj, szep, okt).',
     aptTitle:'Kihasználtság apartmanonként',
     aptHint:'Az egyes apartmanok szezon-kihasználtsága a kiválasztott években (2022–2026; 2021-re nincs apartman-szintű adat). Kapacitás: Telihold és Félhold 2–4 fő, Holdfény 4–6 fő.',
     aptNote:'A legnagyobb egység (Holdfény) telik a legkevésbé — a kereslet a kisebb apartmanok és a párok felé húz; a Holdfény főleg egész-házas foglalással telik meg.',
-    footer:'Készítette: Varga Tamás Gábor · vanilla JS + Chart.js · saját gyűjtésű adat 2021–2026 (2026 részleges).'
+    footer:'Készítette: Varga Tamás Gábor · vanilla JS + Chart.js · saját gyűjtésű adat 2021–2026.'
   }
 };
 
@@ -307,7 +307,7 @@ function buildOcc(){const t=tr();
   const g=document.getElementById('occGrid');
   g.style.gridTemplateColumns=`46px repeat(${MN.length},1fr)`;
   let html=`<div></div>`+MN.map(m=>`<div style="text-align:center;font-size:11px;color:var(--muted)">${t.months[m]}</div>`).join('');
-  for(const y of ys){html+=`<div style="font-size:12px;color:var(--muted);display:flex;align-items:center">${y}${y===2026?'*':''}</div>`;
+  for(const y of ys){html+=`<div style="font-size:12px;color:var(--muted);display:flex;align-items:center">${y}</div>`;
     html+=MN.map(m=>{const p=Math.round(occ(y,m));const tc=p>45?'#fff':'var(--occ-ink)';
       return `<div title="${y} ${t.months[m]}: ${p}%" style="background:${occColor(p)};color:${tc};border-radius:6px;padding:9px 0;text-align:center;font-size:12px;font-weight:600">${p}%</div>`;}).join('');
   }
